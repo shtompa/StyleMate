@@ -95,13 +95,13 @@ export const outfitHandlers = [
           id: "men",
           label: "Men",
           count: men.length,
-          coverImageUrl: men[0]?.image_url ?? "/images/outfits/hero-editorial.svg",
+          coverImageUrl: men[0]?.image_url ?? "/images/outfits/hero-editorial.jpg",
         },
         {
           id: "women",
           label: "Women",
           count: women.length,
-          coverImageUrl: women[0]?.image_url ?? "/images/outfits/hero-editorial.svg",
+          coverImageUrl: women[0]?.image_url ?? "/images/outfits/hero-editorial.jpg",
         },
       ],
     });

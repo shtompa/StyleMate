@@ -15,7 +15,7 @@ const sampleDto: OutfitDto = {
   occasions: ["date-night", "travel"],
   seasons: ["summer", "all-season"],
   colors: ["beige", "white"],
-  image_url: "/images/outfits/linen-summer-tailoring.svg",
+  image_url: "/images/outfits/linen-summer-tailoring.jpg",
   estimated_price: 8990,
   products: [
     {
@@ -25,7 +25,7 @@ const sampleDto: OutfitDto = {
       category: "Topwear",
       price: 2990,
       currency: "INR",
-      image_url: "/images/products/product-card.svg",
+      image_url: "/images/products/topwear.jpg",
       product_url: "https://www.zara.com/in/",
     },
   ],
@@ -39,7 +39,7 @@ describe("outfit-mapper", () => {
   it("normalizes snake_case OutfitDto into camelCase Outfit domain model", () => {
     const mapped = mapOutfitDtoToOutfit(sampleDto);
 
-    expect(mapped.imageUrl).toBe("/images/outfits/linen-summer-tailoring.svg");
+    expect(mapped.imageUrl).toBe("/images/outfits/linen-summer-tailoring.jpg");
     expect(mapped.estimatedPrice).toBe(8990);
     expect(mapped.stylingTips).toEqual(["Roll cuffs twice for an effortless silhouette."]);
     expect(mapped.isTrending).toBe(true);

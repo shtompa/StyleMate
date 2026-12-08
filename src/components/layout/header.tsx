@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { Heart, User } from "lucide-react";
 
 interface HeaderProps {
@@ -19,7 +20,7 @@ export function Header({ wishlistCount = 0, isAuthenticated = false }: HeaderPro
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--bg-primary)]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-10">
           <Link
@@ -39,13 +40,21 @@ export function Header({ wishlistCount = 0, isAuthenticated = false }: HeaderPro
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`border-b pb-1 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
+                  className={`relative pb-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
                     isActive
-                      ? "border-[var(--accent)] text-[var(--accent)]"
-                      : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {link.label}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="header-active-tab"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent)]"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </Link>
               );
             })}

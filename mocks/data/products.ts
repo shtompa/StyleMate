@@ -8,7 +8,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Topwear",
     price: 2990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/topwear.jpg",
     product_url: "https://www.zara.com/in/",
   },
   p2: {
@@ -18,7 +18,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 2990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/bottomwear.jpg",
     product_url: "https://www.uniqlo.com/in/en/",
   },
   p3: {
@@ -28,7 +28,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Footwear",
     price: 5490,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/footwear.jpg",
     product_url: "https://www.massimodutti.com/in/",
   },
   p4: {
@@ -38,7 +38,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Topwear",
     price: 999,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/topwear.jpg",
     product_url: "https://www.uniqlo.com/in/en/",
   },
   p5: {
@@ -48,7 +48,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Outerwear",
     price: 2299,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/editorial-2.jpg",
     product_url: "https://www2.hm.com/en_in/",
   },
   p6: {
@@ -58,7 +58,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 2490,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/bottomwear.jpg",
     product_url: "https://www.zara.com/in/",
   },
   p7: {
@@ -68,7 +68,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Footwear",
     price: 3999,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/footwear.jpg",
     product_url: "https://www.adidas.co.in/",
   },
   p8: {
@@ -78,7 +78,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Accessories",
     price: 2495,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/knitwear.jpg",
     product_url: "https://www.casio.com/in/",
   },
   p9: {
@@ -88,7 +88,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Outerwear",
     price: 5990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/editorial-2.jpg",
     product_url: "https://shop.mango.com/in",
   },
   p10: {
@@ -98,7 +98,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 2990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/bottomwear.jpg",
     product_url: "https://www.zara.com/in/",
   },
   p11: {
@@ -108,7 +108,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Footwear",
     price: 4499,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/footwear.jpg",
     product_url: "https://www.charleskeith.in/",
   },
   p12: {
@@ -118,7 +118,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Topwear",
     price: 2490,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/topwear.jpg",
     product_url: "https://www.uniqlo.com/in/en/",
   },
   p13: {
@@ -128,7 +128,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 3490,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/bottomwear.jpg",
     product_url: "https://shop.mango.com/in",
   },
   p14: {
@@ -138,7 +138,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Outerwear",
     price: 2999,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/editorial-2.jpg",
     product_url: "https://www2.hm.com/en_in/",
   },
   p15: {
@@ -148,7 +148,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 3590,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/bottomwear.jpg",
     product_url: "https://www.zara.com/in/",
   },
   p16: {
@@ -158,7 +158,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Ethnic",
     price: 4990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/editorial-1.jpg",
     product_url: "https://www.fabindia.com/",
   },
   p17: {
@@ -168,7 +168,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Accessories",
     price: 1990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/knitwear.jpg",
     product_url: "https://www.fabindia.com/",
   },
   p18: {
@@ -178,7 +178,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Topwear",
     price: 599,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/topwear.jpg",
     product_url: "https://www2.hm.com/en_in/",
   },
   p19: {
@@ -188,7 +188,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Accessories",
     price: 350,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/knitwear.jpg",
     product_url: "https://www.uniqlo.com/in/en/",
   },
   p20: {
@@ -198,7 +198,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Topwear",
     price: 1999,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/topwear.jpg",
     product_url: "https://www.marksandspencer.in/",
   },
   p21: {
@@ -208,7 +208,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Ethnic",
     price: 5999,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/editorial-1.jpg",
     product_url: "https://www.manyavar.com/",
   },
   p22: {
@@ -218,7 +218,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Outerwear",
     price: 2990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/editorial-2.jpg",
     product_url: "https://www.uniqlo.com/in/en/",
   },
   p23: {
@@ -228,7 +228,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Accessories",
     price: 3295,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/knitwear.jpg",
     product_url: "https://hidesign.com/",
   },
   p24: {
@@ -238,7 +238,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Dresses",
     price: 4990,
     currency: "INR",
-    image_url: "/images/products/product-card.svg",
+    image_url: "/images/products/editorial-1.jpg",
     product_url: "https://shop.mango.com/in",
   },
 };

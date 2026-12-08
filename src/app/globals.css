@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #faf8f5;
-  --bg-secondary: #f2ede6;
-  --text-primary: #1c1917;
-  --text-secondary: #6b6560;
+  --bg-primary: #faf7f2;
+  --bg-secondary: #f2ece3;
+  --text-primary: #141312;
+  --text-secondary: #5e5851;
   --accent: #953c27;
   --accent-hover: #7d2f1d;
-  --border: #e5dfd7;
+  --border: #e5ddd0;
+
+  --bg-obsidian: #121110;
+  --bg-obsidian-card: #1c1a18;
+  --text-obsidian: #faf7f2;
+  --text-obsidian-muted: #c8c0b6;
+  --accent-obsidian: #e5856d;
+  --border-obsidian: #2e2b27;
 }
 
 @theme inline {
@@ -28,6 +35,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  scroll-behavior: smooth;
 }
 
 :focus-visible {
@@ -44,6 +52,27 @@ body {
   }
 }
 
+@keyframes stylemate-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hotspot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
 .skeleton-surface {
   background-color: var(--bg-secondary);
 }
@@ -53,21 +82,22 @@ body {
     background-image: linear-gradient(
       110deg,
       transparent 0%,
-      rgba(250, 248, 245, 0.7) 50%,
+      rgba(250, 247, 242, 0.75) 50%,
       transparent 100%
     );
     background-size: 200% 100%;
     animation: stylemate-shimmer 1.6s linear infinite;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .marquee-track {
+    animation: stylemate-marquee 32s linear infinite;
+  }
+
+  .marquee-track[data-paused="true"] {
+    animation-play-state: paused;
+  }
+
+  .hotspot-ring {
+    animation: hotspot-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 }
