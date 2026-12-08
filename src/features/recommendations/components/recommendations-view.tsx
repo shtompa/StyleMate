@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { OutfitGrid } from "@/features/outfits/components/outfit-grid";
 import { useRecommendations } from "@/features/recommendations/hooks/use-recommendations";
 import { useQuizStore } from "@/features/style-quiz/stores/quiz-store";
+import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import { useHasHydrated } from "@/hooks/use-has-hydrated";
 
 export function RecommendationsView() {
@@ -74,6 +75,14 @@ export function RecommendationsView() {
             isLoading={!hasHydrated || isLoading}
             error={error ? error.message : null}
             onRetry={() => void refetch()}
+            renderWishlistAction={(outfit) => (
+              <WishlistButton
+                itemId={outfit.id}
+                itemType="outfit"
+                itemLabel={outfit.name}
+                outfit={outfit}
+              />
+            )}
             renderBadge={(outfit) => {
               const entry = scoreByOutfitId.get(outfit.id);
               if (!entry) return null;

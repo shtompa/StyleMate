@@ -9,6 +9,7 @@ import { Pagination } from "@/components/shared/pagination";
 import type { OutfitSortBy } from "@/config/taxonomy";
 import { useExploreFilters } from "@/features/outfits/hooks/use-explore-filters";
 import { useOutfits } from "@/features/outfits/hooks/use-outfits";
+import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import { OutfitFilters } from "./outfit-filters";
 import { OutfitGrid } from "./outfit-grid";
 import { OutfitSearchBar } from "./outfit-search-bar";
@@ -114,6 +115,14 @@ export function ExploreView() {
             isLoading={isLoading}
             error={error ? error.message : null}
             onRetry={() => void refetch()}
+            renderWishlistAction={(outfit) => (
+              <WishlistButton
+                itemId={outfit.id}
+                itemType="outfit"
+                itemLabel={outfit.name}
+                outfit={outfit}
+              />
+            )}
           />
 
           {data ? (

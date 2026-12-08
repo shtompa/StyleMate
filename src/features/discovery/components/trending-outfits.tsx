@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageContainer } from "@/components/layout/page-container";
 import { OutfitGrid } from "@/features/outfits/components/outfit-grid";
 import { useOutfits } from "@/features/outfits/hooks/use-outfits";
+import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 
 export function TrendingOutfits() {
   const { data, isLoading, error, refetch } = useOutfits({ sortBy: "popular", page: 1, limit: 3 });
@@ -33,6 +34,14 @@ export function TrendingOutfits() {
           isLoading={isLoading}
           error={error ? error.message : null}
           onRetry={() => void refetch()}
+          renderWishlistAction={(outfit) => (
+            <WishlistButton
+              itemId={outfit.id}
+              itemType="outfit"
+              itemLabel={outfit.name}
+              outfit={outfit}
+            />
+          )}
         />
       </PageContainer>
     </section>
