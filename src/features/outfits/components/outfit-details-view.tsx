@@ -13,6 +13,7 @@ import { useOutfitDetails } from "@/features/outfits/hooks/use-outfit-details";
 import { OutfitGrid } from "@/features/outfits/components/outfit-grid";
 import { ProductBreakdownTable } from "@/features/products/components/product-breakdown-table";
 import { ProductCard } from "@/features/products/components/product-card";
+import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 
 interface OutfitDetailsViewProps {
   slug: string;
@@ -108,6 +109,16 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
             {outfit.description}
           </p>
 
+          <div>
+            <WishlistButton
+              itemId={outfit.id}
+              itemType="outfit"
+              itemLabel={outfit.name}
+              outfit={outfit}
+              variant="button"
+            />
+          </div>
+
           <div className="grid grid-cols-1 gap-4 border-y border-[var(--border)] py-4 sm:grid-cols-3">
             <div>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
@@ -166,7 +177,18 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
 
         <div className="mb-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {outfit.products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              wishlistSlot={
+                <WishlistButton
+                  itemId={product.id}
+                  itemType="product"
+                  itemLabel={product.name}
+                  product={product}
+                />
+              }
+            />
           ))}
         </div>
 
@@ -183,7 +205,19 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
               Similar Outfits
             </h2>
           </div>
-          <OutfitGrid outfits={similarOutfits} isLoading={false} error={null} />
+          <OutfitGrid
+            outfits={similarOutfits}
+            isLoading={false}
+            error={null}
+            renderWishlistAction={(item) => (
+              <WishlistButton
+                itemId={item.id}
+                itemType="outfit"
+                itemLabel={item.name}
+                outfit={item}
+              />
+            )}
+          />
         </section>
       ) : null}
     </PageContainer>
