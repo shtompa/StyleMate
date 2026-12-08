@@ -30,14 +30,22 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (only commit .env.example template)
 .env*
 !.env.example
-!.env.development
-!.env.production
 
-# local planning & test artifacts
+# AI assistant & internal planning / doc files
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.gemini/
+.agent/
+.agents/
 .superpowers/
+docs/
+
+# test & report artifacts
 playwright-report/
 test-results/
 

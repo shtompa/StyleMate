@@ -30,11 +30,15 @@ StyleMate is a customer-facing fashion discovery and personal styling platform b
 
 ### Environment Configuration
 
-Environment configs are separated by target environment:
+Copy the template file before running locally or deploying:
 
-- `.env.example` — Template variables
-- `.env.development` — Local development (`NEXT_PUBLIC_API_MOCKING=enabled`)
-- `.env.production` — Production (`NEXT_PUBLIC_API_MOCKING=disabled`)
+```bash
+cp .env.example .env.development
+```
+
+- `.env.example` — Committed template variables
+- `.env.development` — Local development (`NEXT_PUBLIC_API_MOCKING=enabled`, gitignored)
+- `.env.production` — Production (`NEXT_PUBLIC_API_MOCKING=disabled`, gitignored)
 
 ```env
 NEXT_PUBLIC_APP_ENV=development
@@ -128,10 +132,3 @@ Components and hooks never import mock data or call `fetch` directly:
 3. **Hybrid Wishlist + Merge:** `/wishlist` is accessible to guests via `localStorage` and automatically merges items into `/api/wishlist/merge` upon login or signup.
 4. **Canonical Taxonomy:** All styles, occasions, seasons, and budget tiers live in `src/config/taxonomy.ts` so Explore filters, Style Quiz steps, Profile preferences, and mock handlers stay consistent.
 5. **Automated Accessibility Gate:** Every core route is verified against WCAG 2.1 AA in Playwright using `@axe-core/playwright` and in component tests using `vitest-axe`.
-
----
-
-## Documentation
-
-- [Technical Design & Project Scope Document (v1.1)](docs/tech-doc.md)
-- [Stitch Design System Reference](docs/stitch-design-system.md)
