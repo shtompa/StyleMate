@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/providers/app-providers";
-import { Header } from "@/components/layout/header";
+import { ConnectedHeader } from "@/components/layout/connected-header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Footer } from "@/components/layout/footer";
 
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <Header />
+          <ConnectedHeader />
           <main id="main-content" className="flex-1 pb-20 md:pb-0">
             {children}
           </main>
