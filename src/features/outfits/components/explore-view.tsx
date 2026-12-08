@@ -1,11 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { SlidersHorizontal } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
-import { Drawer } from "@/components/ui/drawer";
 import { Pagination } from "@/components/shared/pagination";
+
+const MobileFilterDrawer = dynamic(
+  () => import("@/components/ui/drawer").then((mod) => mod.Drawer),
+  { ssr: false }
+);
 import type { OutfitSortBy } from "@/config/taxonomy";
 import { useExploreFilters } from "@/features/outfits/hooks/use-explore-filters";
 import { useOutfits } from "@/features/outfits/hooks/use-outfits";
@@ -131,13 +136,13 @@ export function ExploreView() {
         </div>
       </div>
 
-      <Drawer
+      <MobileFilterDrawer
         open={mobileFiltersOpen}
         onClose={() => setMobileFiltersOpen(false)}
         title="Filter Outfits"
       >
         {filterPanel}
-      </Drawer>
+      </MobileFilterDrawer>
     </PageContainer>
   );
 }
