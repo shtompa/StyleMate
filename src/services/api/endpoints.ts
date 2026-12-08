@@ -1,0 +1,15 @@
+export const API_ENDPOINTS = {
+  outfits: "/outfits",
+  outfitBySlug: (slug: string) => `/outfits/${encodeURIComponent(slug)}`,
+  categories: "/categories",
+  productById: (id: string) => `/products/${encodeURIComponent(id)}`,
+  recommendations: "/recommendations",
+  wishlist: "/wishlist",
+  wishlistMerge: "/wishlist/merge",
+  wishlistItem: (id: string) => `/wishlist/${encodeURIComponent(id)}`,
+  login: "/auth/login",
+  signup: "/auth/signup",
+  logout: "/auth/logout",
+  me: "/users/me",
+  preferences: "/users/preferences",
+} as const;
