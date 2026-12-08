@@ -71,10 +71,11 @@ export function OutfitGrid({
 
   return (
     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {outfits.map((outfit) => (
+      {outfits.map((outfit, index) => (
         <OutfitCard
           key={outfit.id}
           outfit={outfit}
+          priority={index === 0}
           wishlistSlot={renderWishlistAction ? renderWishlistAction(outfit) : undefined}
           badgeSlot={renderBadge ? renderBadge(outfit) : undefined}
         />

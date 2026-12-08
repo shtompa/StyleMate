@@ -10,9 +10,10 @@ interface OutfitCardProps {
   outfit: Outfit;
   wishlistSlot?: ReactNode;
   badgeSlot?: ReactNode;
+  priority?: boolean;
 }
 
-export function OutfitCard({ outfit, wishlistSlot, badgeSlot }: OutfitCardProps) {
+export function OutfitCard({ outfit, wishlistSlot, badgeSlot, priority = false }: OutfitCardProps) {
   const primaryStyle =
     FASHION_STYLES.find((s) => s.id === outfit.styles[0])?.label ?? outfit.styles[0];
   const occasionLabels = outfit.occasions
@@ -32,6 +33,8 @@ export function OutfitCard({ outfit, wishlistSlot, badgeSlot }: OutfitCardProps)
           alt=""
           width={600}
           height={800}
+          priority={priority}
+          fetchPriority={priority ? "high" : undefined}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
