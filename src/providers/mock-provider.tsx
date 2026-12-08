@@ -3,6 +3,20 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { getEnvConfig } from "@/config/env";
 
+let workerStartPromise: Promise<unknown> | null = null;
+
+function ensureWorkerStarted(): Promise<unknown> {
+  if (!workerStartPromise) {
+    workerStartPromise = import("@mocks/browser").then(({ worker }) =>
+      worker.start({
+        onUnhandledFrame: "bypass",
+        quiet: true,
+      })
+    );
+  }
+  return workerStartPromise;
+}
+
 export function MockProvider({ children }: { children: ReactNode }) {
   const isMockingEnabled = getEnvConfig().isMockingEnabled;
   const [ready, setReady] = useState(!isMockingEnabled);
@@ -11,16 +25,10 @@ export function MockProvider({ children }: { children: ReactNode }) {
     if (!isMockingEnabled) return;
     let active = true;
 
-    async function startWorker() {
-      const { worker } = await import("@mocks/browser");
-      await worker.start({
-        onUnhandledFrame: "bypass",
-        quiet: true,
-      });
+    void ensureWorkerStarted().then(() => {
       if (active) setReady(true);
-    }
+    });
 
-    void startWorker();
     return () => {
       active = false;
     };
