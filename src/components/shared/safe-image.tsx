@@ -19,7 +19,7 @@ interface SafeImageProps {
 export function SafeImage({
   src,
   alt,
-  fallbackSrc = "/images/outfits/hero-editorial.svg",
+  fallbackSrc = "/images/outfits/hero-editorial.jpg",
   fill,
   width,
   height,

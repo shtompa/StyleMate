@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
@@ -118,175 +119,182 @@ export function QuizWizard() {
             </p>
           ) : null}
 
-          <div className="mt-8">
-            {step === 1 ? (
-              <fieldset className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <legend className="sr-only">Category</legend>
-                {FASHION_CATEGORIES.map((category) => {
-                  const checked = answers.category === category.id;
-                  return (
-                    <label
-                      key={category.id}
-                      className={`flex cursor-pointer items-center justify-between border p-5 transition-colors ${
-                        checked
-                          ? "border-[var(--accent)] bg-[var(--bg-primary)]"
-                          : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
-                      }`}
-                    >
-                      <span className="font-serif text-2xl font-medium text-[var(--text-primary)]">
-                        {category.label}
-                      </span>
-                      <input
-                        type="radio"
-                        name="quiz-category"
-                        value={category.id}
-                        checked={checked}
-                        onChange={() => {
-                          setCategory(category.id);
-                          setValidationError(null);
-                        }}
-                        className="h-4 w-4 accent-[var(--accent)]"
-                      />
-                    </label>
-                  );
-                })}
-              </fieldset>
-            ) : null}
-
-            {step === 2 ? (
-              <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <legend className="sr-only">Preferred Fashion Styles</legend>
-                {FASHION_STYLES.map((style) => {
-                  const checked = answers.styles.includes(style.id);
-                  return (
-                    <label
-                      key={style.id}
-                      className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
-                        checked
-                          ? "border-[var(--accent)] bg-[var(--bg-primary)]"
-                          : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
-                      }`}
-                    >
-                      <span className="text-sm font-medium text-[var(--text-primary)]">
-                        {style.label}
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => {
-                          toggleStyle(style.id);
-                          setValidationError(null);
-                        }}
-                        className="h-4 w-4 accent-[var(--accent)]"
-                      />
-                    </label>
-                  );
-                })}
-              </fieldset>
-            ) : null}
-
-            {step === 3 ? (
-              <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <legend className="sr-only">Preferred Occasions</legend>
-                {OCCASIONS.map((occasion) => {
-                  const checked = answers.occasions.includes(occasion.id);
-                  return (
-                    <label
-                      key={occasion.id}
-                      className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
-                        checked
-                          ? "border-[var(--accent)] bg-[var(--bg-primary)]"
-                          : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
-                      }`}
-                    >
-                      <span className="text-sm font-medium text-[var(--text-primary)]">
-                        {occasion.label}
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => {
-                          toggleOccasion(occasion.id);
-                          setValidationError(null);
-                        }}
-                        className="h-4 w-4 accent-[var(--accent)]"
-                      />
-                    </label>
-                  );
-                })}
-              </fieldset>
-            ) : null}
-
-            {step === 4 ? (
-              <fieldset className="grid grid-cols-1 gap-3">
-                <legend className="sr-only">Target Outfit Budget</legend>
-                {BUDGET_TIERS.map((tier) => {
-                  const checked = answers.budgetTierId === tier.id;
-                  return (
-                    <label
-                      key={tier.id}
-                      className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
-                        checked
-                          ? "border-[var(--accent)] bg-[var(--bg-primary)]"
-                          : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
-                      }`}
-                    >
-                      <span className="text-sm font-medium text-[var(--text-primary)]">
-                        {tier.label}
-                      </span>
-                      <input
-                        type="radio"
-                        name="quiz-budget"
-                        value={tier.id}
-                        checked={checked}
-                        onChange={() => {
-                          setBudgetTier(tier.id);
-                          setValidationError(null);
-                        }}
-                        className="h-4 w-4 accent-[var(--accent)]"
-                      />
-                    </label>
-                  );
-                })}
-              </fieldset>
-            ) : null}
-
-            {step === 5 ? (
-              <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <legend className="sr-only">Preferred Colours</legend>
-                {PREFERRED_COLORS.map((color) => {
-                  const checked = answers.preferredColors.includes(color.id);
-                  return (
-                    <label
-                      key={color.id}
-                      className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
-                        checked
-                          ? "border-[var(--accent)] bg-[var(--bg-primary)]"
-                          : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
-                      }`}
-                    >
-                      <span className="flex items-center gap-3 text-sm font-medium text-[var(--text-primary)]">
-                        <span
-                          className="h-4 w-4 border border-[var(--border)]"
-                          style={{ backgroundColor: color.swatch }}
-                          aria-hidden="true"
+          <div className="mt-8 overflow-hidden">
+            <motion.div
+              key={step}
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {step === 1 ? (
+                <fieldset className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <legend className="sr-only">Category</legend>
+                  {FASHION_CATEGORIES.map((category) => {
+                    const checked = answers.category === category.id;
+                    return (
+                      <label
+                        key={category.id}
+                        className={`flex cursor-pointer items-center justify-between border p-5 transition-colors ${
+                          checked
+                            ? "border-[var(--accent)] bg-[var(--bg-primary)]"
+                            : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
+                        }`}
+                      >
+                        <span className="font-serif text-2xl font-medium text-[var(--text-primary)]">
+                          {category.label}
+                        </span>
+                        <input
+                          type="radio"
+                          name="quiz-category"
+                          value={category.id}
+                          checked={checked}
+                          onChange={() => {
+                            setCategory(category.id);
+                            setValidationError(null);
+                          }}
+                          className="h-4 w-4 accent-[var(--accent)]"
                         />
-                        {color.label}
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => {
-                          toggleColor(color.id);
-                          setValidationError(null);
-                        }}
-                        className="h-4 w-4 accent-[var(--accent)]"
-                      />
-                    </label>
-                  );
-                })}
-              </fieldset>
-            ) : null}
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : null}
+
+              {step === 2 ? (
+                <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <legend className="sr-only">Preferred Fashion Styles</legend>
+                  {FASHION_STYLES.map((style) => {
+                    const checked = answers.styles.includes(style.id);
+                    return (
+                      <label
+                        key={style.id}
+                        className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
+                          checked
+                            ? "border-[var(--accent)] bg-[var(--bg-primary)]"
+                            : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
+                        }`}
+                      >
+                        <span className="text-sm font-medium text-[var(--text-primary)]">
+                          {style.label}
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => {
+                            toggleStyle(style.id);
+                            setValidationError(null);
+                          }}
+                          className="h-4 w-4 accent-[var(--accent)]"
+                        />
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : null}
+
+              {step === 3 ? (
+                <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <legend className="sr-only">Preferred Occasions</legend>
+                  {OCCASIONS.map((occasion) => {
+                    const checked = answers.occasions.includes(occasion.id);
+                    return (
+                      <label
+                        key={occasion.id}
+                        className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
+                          checked
+                            ? "border-[var(--accent)] bg-[var(--bg-primary)]"
+                            : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
+                        }`}
+                      >
+                        <span className="text-sm font-medium text-[var(--text-primary)]">
+                          {occasion.label}
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => {
+                            toggleOccasion(occasion.id);
+                            setValidationError(null);
+                          }}
+                          className="h-4 w-4 accent-[var(--accent)]"
+                        />
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : null}
+
+              {step === 4 ? (
+                <fieldset className="grid grid-cols-1 gap-3">
+                  <legend className="sr-only">Target Outfit Budget</legend>
+                  {BUDGET_TIERS.map((tier) => {
+                    const checked = answers.budgetTierId === tier.id;
+                    return (
+                      <label
+                        key={tier.id}
+                        className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
+                          checked
+                            ? "border-[var(--accent)] bg-[var(--bg-primary)]"
+                            : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
+                        }`}
+                      >
+                        <span className="text-sm font-medium text-[var(--text-primary)]">
+                          {tier.label}
+                        </span>
+                        <input
+                          type="radio"
+                          name="quiz-budget"
+                          value={tier.id}
+                          checked={checked}
+                          onChange={() => {
+                            setBudgetTier(tier.id);
+                            setValidationError(null);
+                          }}
+                          className="h-4 w-4 accent-[var(--accent)]"
+                        />
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : null}
+
+              {step === 5 ? (
+                <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <legend className="sr-only">Preferred Colours</legend>
+                  {PREFERRED_COLORS.map((color) => {
+                    const checked = answers.preferredColors.includes(color.id);
+                    return (
+                      <label
+                        key={color.id}
+                        className={`flex cursor-pointer items-center justify-between border px-4 py-3.5 transition-colors ${
+                          checked
+                            ? "border-[var(--accent)] bg-[var(--bg-primary)]"
+                            : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--text-primary)]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3 text-sm font-medium text-[var(--text-primary)]">
+                          <span
+                            className="h-4 w-4 border border-[var(--border)]"
+                            style={{ backgroundColor: color.swatch }}
+                            aria-hidden="true"
+                          />
+                          {color.label}
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => {
+                            toggleColor(color.id);
+                            setValidationError(null);
+                          }}
+                          className="h-4 w-4 accent-[var(--accent)]"
+                        />
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : null}
+            </motion.div>
           </div>
 
           <div className="mt-10 flex items-center justify-between border-t border-[var(--border)] pt-6">

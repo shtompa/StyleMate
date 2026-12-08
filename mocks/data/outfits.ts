@@ -13,7 +13,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["date-night", "travel"],
     seasons: ["summer", "all-season"],
     colors: ["beige", "white"],
-    image_url: "/images/outfits/linen-summer-tailoring.svg",
+    image_url: "/images/outfits/linen-summer-tailoring.jpg",
     estimated_price: 11470,
     products: [MOCK_PRODUCTS.p1, MOCK_PRODUCTS.p2, MOCK_PRODUCTS.p3],
     styling_tips: [
@@ -36,7 +36,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["everyday", "office", "travel"],
     seasons: ["all-season", "monsoon"],
     colors: ["brown", "white", "black"],
-    image_url: "/images/outfits/terracotta-overshirt-edit.svg",
+    image_url: "/images/outfits/terracotta-overshirt-edit.jpg",
     estimated_price: 9788,
     products: [MOCK_PRODUCTS.p5, MOCK_PRODUCTS.p4, MOCK_PRODUCTS.p6, MOCK_PRODUCTS.p7],
     styling_tips: [
@@ -58,7 +58,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["office", "date-night"],
     seasons: ["summer", "all-season"],
     colors: ["beige", "white"],
-    image_url: "/images/outfits/riviera-linen-atelier.svg",
+    image_url: "/images/outfits/riviera-linen-atelier.jpg",
     estimated_price: 13979,
     products: [MOCK_PRODUCTS.p9, MOCK_PRODUCTS.p13, MOCK_PRODUCTS.p11],
     styling_tips: [
@@ -80,7 +80,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["date-night", "office", "party"],
     seasons: ["winter", "all-season"],
     colors: ["black", "white", "neutral"],
-    image_url: "/images/outfits/monochrome-gallery-knit.svg",
+    image_url: "/images/outfits/monochrome-gallery-knit.jpg",
     estimated_price: 9979,
     products: [MOCK_PRODUCTS.p12, MOCK_PRODUCTS.p10, MOCK_PRODUCTS.p11],
     styling_tips: [
@@ -102,7 +102,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["office"],
     seasons: ["all-season", "winter"],
     colors: ["blue", "black", "white"],
-    image_url: "/images/outfits/boardroom-oxford-precision.svg",
+    image_url: "/images/outfits/boardroom-oxford-precision.jpg",
     estimated_price: 6984,
     products: [MOCK_PRODUCTS.p20, MOCK_PRODUCTS.p6, MOCK_PRODUCTS.p8],
     styling_tips: [
@@ -124,7 +124,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["everyday", "party", "travel"],
     seasons: ["monsoon", "all-season"],
     colors: ["black", "neutral"],
-    image_url: "/images/outfits/urban-utility-streetwear.svg",
+    image_url: "/images/outfits/urban-utility-streetwear.jpg",
     estimated_price: 11587,
     products: [MOCK_PRODUCTS.p14, MOCK_PRODUCTS.p4, MOCK_PRODUCTS.p15, MOCK_PRODUCTS.p7],
     styling_tips: [
@@ -146,7 +146,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["wedding", "party"],
     seasons: ["winter", "all-season"],
     colors: ["black", "beige"],
-    image_url: "/images/outfits/heritage-bandhgala-evening.svg",
+    image_url: "/images/outfits/heritage-bandhgala-evening.jpg",
     estimated_price: 10984,
     products: [MOCK_PRODUCTS.p21, MOCK_PRODUCTS.p6, MOCK_PRODUCTS.p8],
     styling_tips: [
@@ -168,7 +168,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["wedding", "party"],
     seasons: ["summer", "all-season"],
     colors: ["beige", "brown"],
-    image_url: "/images/outfits/chanderi-festive-grace.svg",
+    image_url: "/images/outfits/chanderi-festive-grace.jpg",
     estimated_price: 11479,
     products: [MOCK_PRODUCTS.p16, MOCK_PRODUCTS.p17, MOCK_PRODUCTS.p11],
     styling_tips: [
@@ -190,7 +190,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["everyday", "travel", "office"],
     seasons: ["monsoon"],
     colors: ["blue", "black"],
-    image_url: "/images/outfits/monsoon-commute-capsule.svg",
+    image_url: "/images/outfits/monsoon-commute-capsule.jpg",
     estimated_price: 3989,
     products: [MOCK_PRODUCTS.p22, MOCK_PRODUCTS.p4],
     styling_tips: [
@@ -212,7 +212,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["everyday", "travel"],
     seasons: ["summer", "all-season"],
     colors: ["white", "beige"],
-    image_url: "/images/outfits/weekend-minimal-essentials.svg",
+    image_url: "/images/outfits/weekend-minimal-essentials.jpg",
     estimated_price: 949,
     products: [MOCK_PRODUCTS.p18, MOCK_PRODUCTS.p19],
     styling_tips: [
@@ -234,7 +234,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["date-night", "party"],
     seasons: ["all-season", "winter"],
     colors: ["black", "brown"],
-    image_url: "/images/outfits/midnight-silk-slip-edit.svg",
+    image_url: "/images/outfits/midnight-silk-slip-edit.jpg",
     estimated_price: 8285,
     products: [MOCK_PRODUCTS.p24, MOCK_PRODUCTS.p23],
     styling_tips: [
@@ -256,7 +256,7 @@ export const MOCK_OUTFITS: OutfitDto[] = [
     occasions: ["everyday", "travel", "party"],
     seasons: ["monsoon", "winter"],
     colors: ["neutral", "white"],
-    image_url: "/images/outfits/street-layered-cargo-edit.svg",
+    image_url: "/images/outfits/street-layered-cargo-edit.jpg",
     estimated_price: 2999,
     products: [MOCK_PRODUCTS.p14],
     styling_tips: [

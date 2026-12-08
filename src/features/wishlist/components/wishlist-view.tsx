@@ -162,7 +162,7 @@ export function WishlistView() {
                     <SafeImage
                       src={product.imageUrl}
                       alt={product.name}
-                      fallbackSrc="/images/products/product-card.svg"
+                      fallbackSrc="/images/products/topwear.jpg"
                       width={400}
                       height={400}
                       className="h-full w-full object-cover"

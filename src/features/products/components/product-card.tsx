@@ -17,7 +17,7 @@ export function ProductCard({ product, wishlistSlot }: ProductCardProps) {
         <SafeImage
           src={product.imageUrl}
           alt={product.name}
-          fallbackSrc="/images/products/product-card.svg"
+          fallbackSrc="/images/products/topwear.jpg"
           width={400}
           height={400}
           sizes="(max-width: 768px) 100vw, 25vw"
