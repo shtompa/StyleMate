@@ -34,43 +34,45 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="relative lg:col-span-6">
-            <div className="mx-auto aspect-[3/4] w-full max-w-lg overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)] lg:ml-auto">
-              <SafeImage
-                src="/images/outfits/hero-editorial.svg"
-                alt="Editorial lookbook featuring layered tailored neutrals"
-                width={600}
-                height={800}
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 512px"
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="mt-4 w-full border border-[var(--border)] bg-[var(--bg-secondary)] p-5 md:absolute md:bottom-6 md:-left-4 md:mt-0 md:w-72 lg:-left-8">
-              <div className="mb-3 flex items-center justify-between border-b border-[var(--border)] pb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-                  Look Breakdown
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-                  3 Pieces
-                </span>
+          <div className="lg:col-span-6">
+            <div className="mx-auto w-full max-w-lg lg:ml-auto">
+              <div className="aspect-[3/4] w-full overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)]">
+                <SafeImage
+                  src="/images/outfits/hero-editorial.svg"
+                  alt="Editorial lookbook featuring layered tailored neutrals"
+                  width={600}
+                  height={800}
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 512px"
+                  className="h-full w-full object-cover"
+                />
               </div>
-              <ul className="space-y-2 text-xs">
-                <li className="flex items-center justify-between">
-                  <span className="text-[var(--text-primary)]">Relaxed Linen Shirt</span>
-                  <span className="font-medium text-[var(--text-secondary)]">₹2,990</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span className="text-[var(--text-primary)]">Pleated Cotton Chinos</span>
-                  <span className="font-medium text-[var(--text-secondary)]">₹2,990</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span className="text-[var(--text-primary)]">Suede Penny Loafers</span>
-                  <span className="font-medium text-[var(--text-secondary)]">₹5,490</span>
-                </li>
-              </ul>
+
+              <div className="w-full border border-t-0 border-[var(--border)] bg-[var(--bg-secondary)] p-5">
+                <div className="mb-3 flex items-center justify-between border-b border-[var(--border)] pb-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+                    Look Breakdown
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+                    3 Pieces
+                  </span>
+                </div>
+                <ul className="space-y-2 text-xs">
+                  <li className="flex items-center justify-between">
+                    <span className="text-[var(--text-primary)]">Relaxed Linen Shirt</span>
+                    <span className="font-medium text-[var(--text-secondary)]">₹2,990</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span className="text-[var(--text-primary)]">Pleated Cotton Chinos</span>
+                    <span className="font-medium text-[var(--text-secondary)]">₹2,990</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span className="text-[var(--text-primary)]">Suede Penny Loafers</span>
+                    <span className="font-medium text-[var(--text-secondary)]">₹5,490</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
