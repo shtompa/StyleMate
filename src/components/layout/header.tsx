@@ -55,13 +55,14 @@ export function Header({ wishlistCount = 0, isAuthenticated = false }: HeaderPro
         <div className="flex items-center gap-5">
           <Link
             href="/wishlist"
-            aria-label={`Wishlist (${wishlistCount} saved)`}
             className="relative flex items-center gap-1.5 text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
           >
             <Heart className="h-5 w-5" aria-hidden="true" />
+            <span className="sr-only">Wishlist (</span>
             <span className="inline-flex min-w-5 items-center justify-center bg-[var(--accent)] px-1.5 py-0.5 text-[11px] font-semibold leading-none text-[var(--bg-primary)]">
               {wishlistCount}
             </span>
+            <span className="sr-only"> saved)</span>
           </Link>
 
           {isAuthenticated ? (
