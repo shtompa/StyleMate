@@ -9,61 +9,52 @@ interface ProductBreakdownTableProps {
 
 export function ProductBreakdownTable({ products, estimatedTotal }: ProductBreakdownTableProps) {
   return (
-    <div className="overflow-x-auto border border-[var(--border)] bg-[var(--bg-primary)]">
+    <div className="overflow-x-auto rounded-[var(--radius-card)] bg-[var(--bg-secondary)]/70 p-2 sm:p-4">
       <table aria-label="Product breakdown" className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">
           Individual products included in this outfit and their estimated cost
         </caption>
         <thead>
-          <tr className="border-b border-[var(--border)] bg-[var(--bg-secondary)]">
-            <th
-              scope="col"
-              className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]"
-            >
-              Product
+          <tr className="border-b border-[var(--border)]">
+            <th scope="col" className="px-4 py-3 text-xs font-medium text-[var(--text-tertiary)]">
+              Piece
             </th>
-            <th
-              scope="col"
-              className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]"
-            >
+            <th scope="col" className="px-4 py-3 text-xs font-medium text-[var(--text-tertiary)]">
               Brand
             </th>
-            <th
-              scope="col"
-              className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]"
-            >
+            <th scope="col" className="px-4 py-3 text-xs font-medium text-[var(--text-tertiary)]">
               Category
             </th>
             <th
               scope="col"
-              className="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]"
+              className="px-4 py-3 text-right text-xs font-medium text-[var(--text-tertiary)]"
             >
               Price
             </th>
             <th
               scope="col"
-              className="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]"
+              className="px-4 py-3 text-right text-xs font-medium text-[var(--text-tertiary)]"
             >
-              Shop
+              Direct Link
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-[var(--border)]">
           {products.map((product) => (
-            <tr key={product.id} className="border-b border-[var(--border)]">
-              <td className="px-4 py-3 font-medium text-[var(--text-primary)]">{product.name}</td>
-              <td className="px-4 py-3 text-[var(--text-secondary)]">{product.brand}</td>
-              <td className="px-4 py-3 text-[var(--text-secondary)]">{product.category}</td>
-              <td className="px-4 py-3 text-right font-medium text-[var(--text-primary)]">
+            <tr key={product.id} className="transition-colors hover:bg-white/60">
+              <td className="px-4 py-3.5 font-medium text-[var(--text-primary)]">{product.name}</td>
+              <td className="px-4 py-3.5 text-[var(--text-secondary)]">{product.brand}</td>
+              <td className="px-4 py-3.5 text-[var(--text-secondary)]">{product.category}</td>
+              <td className="tabular-nums px-4 py-3.5 text-right font-medium text-[var(--text-primary)]">
                 {formatINR(product.price)}
               </td>
-              <td className="px-4 py-3 text-right">
+              <td className="px-4 py-3.5 text-right">
                 <a
                   href={product.productUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Buy Now: ${product.name} at ${product.brand}`}
-                  className="inline-flex items-center gap-1 border-b border-[var(--text-primary)] pb-0.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] shadow-[var(--shadow-soft)] transition-colors hover:bg-[var(--accent)] hover:text-white"
                 >
                   Buy Now
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -73,18 +64,18 @@ export function ProductBreakdownTable({ products, estimatedTotal }: ProductBreak
           ))}
         </tbody>
         <tfoot>
-          <tr className="bg-[var(--bg-secondary)]">
+          <tr>
             <th
               scope="row"
               colSpan={3}
-              className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)]"
+              className="px-4 pb-2 pt-5 text-xs font-medium text-[var(--text-secondary)]"
             >
-              Estimated Total Outfit Cost
+              Estimated total outfit cost
             </th>
-            <td className="px-4 py-3 text-right font-serif text-lg font-semibold text-[var(--text-primary)]">
+            <td className="tabular-nums px-4 pb-2 pt-5 text-right font-serif text-2xl text-[var(--text-primary)]">
               {formatINR(estimatedTotal)}
             </td>
-            <td className="px-4 py-3" />
+            <td className="px-4 pb-2 pt-5" />
           </tr>
         </tfoot>
       </table>

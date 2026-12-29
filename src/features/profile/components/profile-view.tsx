@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, Sliders } from "lucide-react";
+import { ArrowUpRight, LogOut, Sliders } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,9 +24,9 @@ export function ProfileView() {
   if (isLoading) {
     return (
       <PageContainer className="py-12">
-        <div aria-busy="true" className="mx-auto max-w-3xl space-y-4">
-          <Skeleton className="h-10 w-64" />
-          <Skeleton className="h-40 w-full" />
+        <div aria-busy="true" className="mx-auto max-w-4xl space-y-4">
+          <Skeleton className="h-12 w-64 rounded-full" />
+          <Skeleton className="h-44 w-full rounded-[24px]" />
         </div>
       </PageContainer>
     );
@@ -46,6 +46,12 @@ export function ProfileView() {
 
   const displayName = nameDraft ?? user.name;
   const displayEmail = emailDraft ?? user.email;
+  const initials = user.name
+    .split(" ")
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 
   async function handleSave(event: React.FormEvent) {
     event.preventDefault();
@@ -60,16 +66,19 @@ export function ProfileView() {
 
   return (
     <PageContainer className="py-10 md:py-14">
-      <div className="mx-auto max-w-3xl space-y-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-              Member Profile
-            </p>
-            <h1 className="font-serif text-4xl font-medium text-[var(--text-primary)]">
-              {user.name}
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">{user.email}</p>
+      <div className="mx-auto max-w-4xl space-y-8">
+        <div className="flex flex-col justify-between gap-6 rounded-[28px] bg-[var(--bg-secondary)] p-7 sm:flex-row sm:items-center sm:p-9">
+          <div className="flex items-center gap-5">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--text-primary)] font-serif text-2xl text-[var(--bg-primary)]">
+              {initials}
+            </div>
+            <div>
+              <p className="text-xs font-medium text-[var(--accent)]">Member profile</p>
+              <h1 className="font-serif text-4xl font-normal tracking-[-0.02em] text-[var(--text-primary)]">
+                {user.name}
+              </h1>
+              <p className="text-sm text-[var(--text-secondary)]">{user.email}</p>
+            </div>
           </div>
 
           <Button variant="outline" onClick={handleLogout} disabled={logoutMutation.isPending}>
@@ -80,9 +89,9 @@ export function ProfileView() {
 
         <form
           onSubmit={handleSave}
-          className="space-y-5 border border-[var(--border)] bg-[var(--bg-secondary)] p-6"
+          className="space-y-5 rounded-[24px] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-soft)]"
         >
-          <h2 className="font-serif text-2xl font-medium text-[var(--text-primary)]">
+          <h2 className="font-serif text-3xl font-normal tracking-[-0.015em] text-[var(--text-primary)]">
             Personal Information
           </h2>
 
@@ -90,7 +99,7 @@ export function ProfileView() {
             <div>
               <label
                 htmlFor="profile-name"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em]"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
               >
                 Full Name
               </label>
@@ -100,14 +109,14 @@ export function ProfileView() {
                 value={displayName}
                 onChange={(e) => setNameDraft(e.target.value)}
                 required
-                className="w-full border border-[var(--border)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
               />
             </div>
 
             <div>
               <label
                 htmlFor="profile-email"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em]"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
               >
                 Email
               </label>
@@ -117,7 +126,7 @@ export function ProfileView() {
                 value={displayEmail}
                 onChange={(e) => setEmailDraft(e.target.value)}
                 required
-                className="w-full border border-[var(--border)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
               />
             </div>
           </div>
@@ -127,14 +136,14 @@ export function ProfileView() {
           </Button>
         </form>
 
-        <section className="border border-[var(--border)] bg-[var(--bg-primary)] p-6">
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <h2 className="font-serif text-2xl font-medium text-[var(--text-primary)]">
+        <section className="rounded-[24px] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-soft)]">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.015em] text-[var(--text-primary)]">
               Saved Style Preferences
             </h2>
             <Link
               href="/profile/preferences"
-              className="inline-flex items-center gap-1.5 border border-[var(--text-primary)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] hover:bg-[var(--bg-secondary)]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-5 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
             >
               <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
               Edit Preferences
@@ -144,24 +153,20 @@ export function ProfileView() {
           {user.preferences ? (
             <div className="space-y-4 text-sm">
               <div>
-                <span className="mr-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
-                  Styles:
-                </span>
-                <div className="mt-1.5 flex flex-wrap gap-2">
+                <span className="text-xs font-medium text-[var(--text-tertiary)]">Styles</span>
+                <div className="mt-2 flex flex-wrap gap-2">
                   {user.preferences.styles.map((id) => (
-                    <Badge key={id}>{FASHION_STYLES.find((s) => s.id === id)?.label ?? id}</Badge>
+                    <Badge key={id} variant="accent">
+                      {FASHION_STYLES.find((s) => s.id === id)?.label ?? id}
+                    </Badge>
                   ))}
                 </div>
               </div>
               <div>
-                <span className="mr-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
-                  Occasions:
-                </span>
-                <div className="mt-1.5 flex flex-wrap gap-2">
+                <span className="text-xs font-medium text-[var(--text-tertiary)]">Occasions</span>
+                <div className="mt-2 flex flex-wrap gap-2">
                   {user.preferences.occasions.map((id) => (
-                    <Badge key={id} variant="subtle">
-                      {OCCASIONS.find((o) => o.id === id)?.label ?? id}
-                    </Badge>
+                    <Badge key={id}>{OCCASIONS.find((o) => o.id === id)?.label ?? id}</Badge>
                   ))}
                 </div>
               </div>
@@ -173,18 +178,20 @@ export function ProfileView() {
           )}
         </section>
 
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap gap-3">
           <Link
             href="/wishlist"
-            className="border border-[var(--border)] bg-[var(--bg-secondary)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.06em] hover:border-[var(--text-primary)]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-6 py-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
           >
             View Saved Wishlist
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
           <Link
             href="/recommendations"
-            className="border border-[var(--border)] bg-[var(--bg-secondary)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.06em] hover:border-[var(--text-primary)]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-6 py-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
           >
             View Personalised Looks
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -1,14 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check, Share2 } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/shared/error-state";
 import { PriceDisplay } from "@/components/shared/price-display";
 import { SafeImage } from "@/components/shared/safe-image";
-import { FASHION_STYLES, OCCASIONS, SEASONS } from "@/config/taxonomy";
+import { FASHION_STYLES, OCCASIONS, PREFERRED_COLORS, SEASONS } from "@/config/taxonomy";
 import { useOutfitDetails } from "@/features/outfits/hooks/use-outfit-details";
 import { OutfitGrid } from "@/features/outfits/components/outfit-grid";
 import { ProductBreakdownTable } from "@/features/products/components/product-breakdown-table";
@@ -21,6 +22,8 @@ interface OutfitDetailsViewProps {
 
 export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
   const { data, isLoading, error, refetch } = useOutfitDetails(slug);
+  const [activeProductId, setActiveProductId] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   if (isLoading) {
     return (
@@ -29,12 +32,12 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
           Loading outfit details
         </p>
         <div aria-busy="true" className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <Skeleton className="aspect-[3/4] w-full border border-[var(--border)] lg:col-span-5" />
+          <Skeleton className="aspect-[3/4] w-full rounded-[24px] lg:col-span-5" />
           <div className="space-y-4 lg:col-span-7">
-            <Skeleton className="h-6 w-32" />
-            <Skeleton className="h-12 w-3/4" />
-            <Skeleton className="h-24 w-full" />
-            <Skeleton className="h-48 w-full" />
+            <Skeleton className="h-6 w-32 rounded-full" />
+            <Skeleton className="h-14 w-3/4 rounded-full" />
+            <Skeleton className="h-24 w-full rounded-[18px]" />
+            <Skeleton className="h-56 w-full rounded-[18px]" />
           </div>
         </div>
       </PageContainer>
@@ -64,100 +67,153 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
   const seasonLabels = outfit.seasons.map(
     (id) => SEASONS.find((item) => item.id === id)?.label ?? id
   );
+  const paletteSwatches = outfit.colors
+    .map((id) => PREFERRED_COLORS.find((c) => c.id === id))
+    .filter((item): item is (typeof PREFERRED_COLORS)[number] => Boolean(item));
+
+  async function handleCopyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard may be unavailable in restricted contexts
+    }
+  }
 
   return (
-    <PageContainer className="py-10 md:py-14">
-      <div className="mb-8">
+    <PageContainer className="py-8 md:py-12">
+      <div className="mb-8 flex items-center justify-between gap-4">
         <Link
           href="/explore"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to Explore
         </Link>
+
+        <button
+          type="button"
+          onClick={() => void handleCopyLink()}
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--border-strong)]"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+              Link copied
+            </>
+          ) : (
+            <>
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Share look
+            </>
+          )}
+        </button>
       </div>
 
-      <section className="grid grid-cols-1 gap-10 border-b border-[var(--border)] pb-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="aspect-[3/4] w-full overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)]">
+      {/* Sticky Editorial Split */}
+      <section className="grid grid-cols-1 items-start gap-10 pb-20 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:sticky lg:top-24 lg:col-span-5">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px] bg-[var(--bg-secondary)] shadow-[var(--shadow-float)]">
             <SafeImage
               src={outfit.imageUrl}
               alt={outfit.name}
-              width={600}
-              height={800}
+              width={864}
+              height={1152}
               priority
               fetchPriority="high"
               sizes="(max-width: 1024px) 100vw, 42vw"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
+            <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-[#161412]/66 px-4 py-2 text-xs text-white backdrop-blur-md">
+              <span>{outfit.products.length} curated pieces</span>
+              <span className="tabular-nums font-medium text-[var(--accent-obsidian)]">
+                ₹{outfit.estimatedPrice.toLocaleString("en-IN")} total
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="space-y-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="accent">{outfit.category}</Badge>
-            {styleLabels.map((label) => (
-              <Badge key={label}>{label}</Badge>
-            ))}
+        <div className="space-y-8 lg:col-span-7">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="accent" className="capitalize">
+                {outfit.category}
+              </Badge>
+              {styleLabels.map((label) => (
+                <Badge key={label}>{label}</Badge>
+              ))}
+            </div>
+
+            <h1 className="font-serif text-4xl font-normal leading-[1.02] tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl md:text-6xl">
+              {outfit.name}
+            </h1>
+
+            <p className="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+              {outfit.description}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <WishlistButton
+                itemId={outfit.id}
+                itemType="outfit"
+                itemLabel={outfit.name}
+                outfit={outfit}
+                variant="button"
+              />
+              {paletteSwatches.length > 0 ? (
+                <div className="flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2.5">
+                  <span className="text-xs text-[var(--text-secondary)]">Palette</span>
+                  <div className="flex items-center gap-1.5">
+                    {paletteSwatches.map((swatch) => (
+                      <span
+                        key={swatch.id}
+                        title={swatch.label}
+                        style={{ backgroundColor: swatch.swatch }}
+                        className="h-4 w-4 rounded-full ring-1 ring-black/15"
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
           </div>
 
-          <h1 className="font-serif text-4xl font-medium leading-tight text-[var(--text-primary)] md:text-5xl">
-            {outfit.name}
-          </h1>
-
-          <p className="text-base leading-relaxed text-[var(--text-secondary)]">
-            {outfit.description}
-          </p>
-
-          <div>
-            <WishlistButton
-              itemId={outfit.id}
-              itemType="outfit"
-              itemLabel={outfit.name}
-              outfit={outfit}
-              variant="button"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 border-y border-[var(--border)] py-4 sm:grid-cols-3">
+          {/* Clean Tonal Metadata Strip */}
+          <div className="grid grid-cols-1 gap-6 rounded-[20px] bg-[var(--bg-secondary)]/70 p-6 sm:grid-cols-3">
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-                Occasions
-              </span>
+              <span className="block text-xs text-[var(--text-tertiary)]">Occasions</span>
               <span className="mt-1 block text-sm font-medium text-[var(--text-primary)]">
-                {occasionLabels.join(", ")}
+                {occasionLabels.join(" · ")}
               </span>
             </div>
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-                Seasons
-              </span>
+              <span className="block text-xs text-[var(--text-tertiary)]">Seasons</span>
               <span className="mt-1 block text-sm font-medium text-[var(--text-primary)]">
-                {seasonLabels.join(", ")}
+                {seasonLabels.join(" · ")}
               </span>
             </div>
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-                Estimated Cost
-              </span>
-              <PriceDisplay amount={outfit.estimatedPrice} className="mt-1 text-lg" />
+              <span className="block text-xs text-[var(--text-tertiary)]">Estimated Cost</span>
+              <PriceDisplay
+                amount={outfit.estimatedPrice}
+                className="tabular-nums mt-0.5 block font-serif text-2xl text-[var(--text-primary)]"
+              />
             </div>
           </div>
 
-          <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-6">
-            <h2 className="mb-3 font-serif text-2xl font-medium text-[var(--text-primary)]">
-              Styling Tips
+          {/* Styling Tips */}
+          <div className="space-y-4">
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-[var(--text-primary)]">
+              How to wear it
             </h2>
-            <ol className="space-y-2.5 text-sm text-[var(--text-primary)]">
+            <ol className="divide-y divide-[var(--border)] rounded-[20px] bg-[var(--bg-elevated)] px-6 shadow-[var(--shadow-soft)]">
               {outfit.stylingTips.map((tip, index) => (
-                <li
-                  key={tip}
-                  className="flex gap-3 border-b border-[var(--border)] pb-2.5 last:border-b-0 last:pb-0"
-                >
-                  <span className="font-serif text-base font-semibold text-[var(--accent)]">
+                <li key={tip} className="flex gap-4 py-4 text-sm leading-relaxed">
+                  <span className="tabular-nums font-serif text-xl text-[var(--accent)]">
                     0{index + 1}
                   </span>
-                  <span>{tip}</span>
+                  <span className="pt-0.5 text-[var(--text-primary)]">{tip}</span>
                 </li>
               ))}
             </ol>
@@ -165,21 +221,27 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
         </div>
       </section>
 
-      <section className="border-b border-[var(--border)] py-14">
-        <div className="mb-8">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-            Shop The Formula
+      {/* Shop The Formula */}
+      <section className="border-t border-[var(--border)] py-16 md:py-20">
+        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p className="mb-1.5 text-xs font-medium text-[var(--accent)]">Shop the formula</p>
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-[var(--text-primary)] md:text-5xl">
+              Individual pieces
+            </h2>
+          </div>
+          <p className="text-xs text-[var(--text-tertiary)]">
+            Direct links open brand stores safely
           </p>
-          <h2 className="font-serif text-3xl font-medium text-[var(--text-primary)]">
-            Individual Product Breakdown
-          </h2>
         </div>
 
-        <div className="mb-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {outfit.products.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
+              isHighlighted={activeProductId === product.id}
+              onHover={() => setActiveProductId(product.id)}
               wishlistSlot={
                 <WishlistButton
                   itemId={product.id}
@@ -196,13 +258,11 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
       </section>
 
       {similarOutfits.length > 0 ? (
-        <section className="pt-14">
+        <section className="border-t border-[var(--border)] pt-16 md:pt-20">
           <div className="mb-8">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-              More Inspiration
-            </p>
-            <h2 className="font-serif text-3xl font-medium text-[var(--text-primary)]">
-              Similar Outfits
+            <p className="mb-1.5 text-xs font-medium text-[var(--accent)]">More inspiration</p>
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-[var(--text-primary)] md:text-4xl">
+              Similar outfits
             </h2>
           </div>
           <OutfitGrid

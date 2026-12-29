@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal, X } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/shared/pagination";
-
-const MobileFilterDrawer = dynamic(
-  () => import("@/components/ui/drawer").then((mod) => mod.Drawer),
-  { ssr: false }
-);
-import type { OutfitSortBy } from "@/config/taxonomy";
+import {
+  BUDGET_TIERS,
+  FASHION_CATEGORIES,
+  FASHION_STYLES,
+  OCCASIONS,
+  SEASONS,
+  type OutfitSortBy,
+} from "@/config/taxonomy";
 import { useExploreFilters } from "@/features/outfits/hooks/use-explore-filters";
 import { useOutfits } from "@/features/outfits/hooks/use-outfits";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
@@ -19,8 +21,12 @@ import { OutfitFilters } from "./outfit-filters";
 import { OutfitGrid } from "./outfit-grid";
 import { OutfitSearchBar } from "./outfit-search-bar";
 
+const FilterDrawer = dynamic(() => import("@/components/ui/drawer").then((mod) => mod.Drawer), {
+  ssr: false,
+});
+
 export function ExploreView() {
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const {
     filters,
     setCategory,
@@ -47,6 +53,65 @@ export function ExploreView() {
     limit: filters.limit,
   });
 
+  const activeChips: Array<{ key: string; label: string; onRemove: () => void }> = [];
+  if (filters.category) {
+    const label = FASHION_CATEGORIES.find((c) => c.id === filters.category)?.label;
+    if (label) {
+      activeChips.push({
+        key: "category",
+        label,
+        onRemove: () => setCategory(undefined),
+      });
+    }
+  }
+  if (filters.style) {
+    const label = FASHION_STYLES.find((s) => s.id === filters.style)?.label;
+    if (label) {
+      activeChips.push({
+        key: "style",
+        label,
+        onRemove: () => setStyle(undefined),
+      });
+    }
+  }
+  if (filters.occasion) {
+    const label = OCCASIONS.find((o) => o.id === filters.occasion)?.label;
+    if (label) {
+      activeChips.push({
+        key: "occasion",
+        label,
+        onRemove: () => setOccasion(undefined),
+      });
+    }
+  }
+  if (filters.season) {
+    const label = SEASONS.find((s) => s.id === filters.season)?.label;
+    if (label) {
+      activeChips.push({
+        key: "season",
+        label,
+        onRemove: () => setSeason(undefined),
+      });
+    }
+  }
+  if (filters.budgetTierId) {
+    const label = BUDGET_TIERS.find((b) => b.id === filters.budgetTierId)?.label;
+    if (label) {
+      activeChips.push({
+        key: "budget",
+        label,
+        onRemove: () => setBudgetTier(undefined),
+      });
+    }
+  }
+  if (filters.q) {
+    activeChips.push({
+      key: "q",
+      label: `“${filters.q}”`,
+      onRemove: () => setSearchQuery(""),
+    });
+  }
+
   const filterPanel = (
     <OutfitFilters
       filters={filters}
@@ -61,35 +126,73 @@ export function ExploreView() {
 
   return (
     <PageContainer className="py-10 md:py-14">
-      <div className="mb-8 border-b border-[var(--border)] pb-6">
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-          Curated Archive
-        </p>
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <h1 className="font-serif text-4xl font-medium text-[var(--text-primary)]">
-              Explore Outfits
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              {data
-                ? `Showing ${data.items.length} of ${data.total} curated combinations`
-                : "Browse outfit formulas by style, occasion, season, and budget."}
-            </p>
-          </div>
+      {/* Editorial Header */}
+      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p className="mb-2 text-xs font-medium text-[var(--accent)]">Curated archive</p>
+          <h1 className="font-serif text-4xl font-normal tracking-[-0.025em] text-[var(--text-primary)] md:text-6xl">
+            Explore outfits
+          </h1>
+          <p className="tabular-nums mt-2 text-sm text-[var(--text-secondary)]">
+            {data
+              ? `Showing ${data.items.length} of ${data.total} curated combinations`
+              : "Browse outfit formulas by style, occasion, season, and budget."}
+          </p>
         </div>
+      </div>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <OutfitSearchBar initialValue={filters.q ?? ""} onSearch={setSearchQuery} />
-
-          <div className="flex items-center gap-3">
+      {/* Modern Full-Width Hybrid Sticky Toolbar */}
+      <div className="sticky top-16 z-30 -mx-4 mb-6 border-y border-[var(--border)] bg-[var(--bg-glass)] px-4 py-3.5 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-1 items-center gap-2.5">
             <Button
-              variant="outline"
-              onClick={() => setMobileFiltersOpen(true)}
-              className="lg:hidden"
+              variant={activeChips.length > 0 ? "primary" : "outline"}
+              size="sm"
+              onClick={() => setFiltersOpen(true)}
+              className="shrink-0"
             >
-              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
               Filters
+              {activeChips.length > 0 ? (
+                <span className="tabular-nums ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-semibold text-white">
+                  {activeChips.length}
+                </span>
+              ) : null}
             </Button>
+
+            <OutfitSearchBar
+              key={filters.q ?? ""}
+              initialValue={filters.q ?? ""}
+              onSearch={setSearchQuery}
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar md:justify-end">
+            {/* Instant Category Toggle Pills */}
+            <div
+              role="group"
+              aria-label="Quick category filter"
+              className="flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-secondary)] p-1"
+            >
+              {FASHION_CATEGORIES.map((category) => {
+                const isActive = filters.category === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setCategory(isActive ? undefined : category.id)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                      isActive
+                        ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {category.label}
+                  </button>
+                );
+              })}
+            </div>
 
             <label htmlFor="outfit-sort" className="sr-only">
               Sort outfits
@@ -98,7 +201,7 @@ export function ExploreView() {
               id="outfit-sort"
               value={filters.sortBy ?? "popular"}
               onChange={(event) => setSortBy(event.target.value as OutfitSortBy)}
-              className="border border-[var(--border)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none"
+              className="shrink-0 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
             >
               <option value="popular">Most Popular</option>
               <option value="newest">Newest</option>
@@ -107,42 +210,71 @@ export function ExploreView() {
             </select>
           </div>
         </div>
+
+        {/* Removable Active Filter Chips Row */}
+        {activeChips.length > 0 ? (
+          <div className="mt-3 flex flex-wrap items-center gap-2 pt-1">
+            {activeChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={chip.onRemove}
+                aria-label={`Remove filter ${chip.label}`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+              >
+                {chip.label}
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={clearAll}
+              className="px-2 py-1 text-xs font-medium text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text-primary)]"
+            >
+              Clear all
+            </button>
+          </div>
+        ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <aside aria-label="Outfit filters" className="hidden lg:col-span-3 lg:block">
-          {filterPanel}
-        </aside>
-
-        <div className="lg:col-span-9">
-          <OutfitGrid
-            outfits={data?.items ?? []}
-            isLoading={isLoading}
-            error={error ? error.message : null}
-            onRetry={() => void refetch()}
-            renderWishlistAction={(outfit) => (
-              <WishlistButton
-                itemId={outfit.id}
-                itemType="outfit"
-                itemLabel={outfit.name}
-                outfit={outfit}
-              />
-            )}
+      {/* Full-Width 12-Col Editorial Gallery */}
+      <OutfitGrid
+        columns={4}
+        outfits={data?.items ?? []}
+        isLoading={isLoading}
+        error={error ? error.message : null}
+        onRetry={() => void refetch()}
+        renderWishlistAction={(outfit) => (
+          <WishlistButton
+            itemId={outfit.id}
+            itemType="outfit"
+            itemLabel={outfit.name}
+            outfit={outfit}
           />
+        )}
+      />
 
-          {data ? (
-            <Pagination page={data.page} totalPages={data.totalPages} onPageChange={setPage} />
-          ) : null}
-        </div>
-      </div>
+      {data ? (
+        <Pagination page={data.page} totalPages={data.totalPages} onPageChange={setPage} />
+      ) : null}
 
-      <MobileFilterDrawer
-        open={mobileFiltersOpen}
-        onClose={() => setMobileFiltersOpen(false)}
+      <FilterDrawer
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
         title="Filter Outfits"
+        footer={
+          <div className="flex items-center justify-between gap-3">
+            <Button variant="ghost" onClick={clearAll}>
+              Reset
+            </Button>
+            <Button variant="primary" className="flex-1" onClick={() => setFiltersOpen(false)}>
+              {data ? `Show ${data.total} outfits` : "Apply Filters"}
+            </Button>
+          </div>
+        }
       >
         {filterPanel}
-      </MobileFilterDrawer>
+      </FilterDrawer>
     </PageContainer>
   );
 }

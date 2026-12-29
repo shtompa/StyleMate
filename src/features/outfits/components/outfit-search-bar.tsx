@@ -25,7 +25,7 @@ export function OutfitSearchBar({ initialValue = "", onSearch }: OutfitSearchBar
         Search outfits
       </label>
       <Search
-        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]"
+        className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]"
         aria-hidden="true"
       />
       <input
@@ -33,8 +33,8 @@ export function OutfitSearchBar({ initialValue = "", onSearch }: OutfitSearchBar
         type="search"
         value={inputValue}
         onChange={(event) => setInputValue(event.target.value)}
-        placeholder="Search outfits, styles, or brands (e.g. linen, Zara)..."
-        className="w-full border border-[var(--border)] bg-[var(--bg-primary)] py-2.5 pl-10 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[var(--text-primary)] focus:outline-none"
+        placeholder="Search outfits, aesthetics, or brands (e.g. linen, Zara)…"
+        className="w-full rounded-full bg-[var(--bg-secondary)] py-2.5 pl-11 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-colors focus:bg-[var(--bg-elevated)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
       />
       {inputValue ? (
         <button
@@ -44,9 +44,9 @@ export function OutfitSearchBar({ initialValue = "", onSearch }: OutfitSearchBar
             onSearch("");
           }}
           aria-label="Clear search"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       ) : null}
     </div>
