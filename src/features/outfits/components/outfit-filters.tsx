@@ -33,10 +33,8 @@ interface FilterGroupProps {
 
 function FilterGroup({ title, options, selectedId, onSelect }: FilterGroupProps) {
   return (
-    <fieldset className="border-b border-[var(--border)] pb-5">
-      <legend className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-        {title}
-      </legend>
+    <fieldset className="border-b border-[var(--border)] pb-5 last:border-b-0">
+      <legend className="mb-3 text-xs font-medium text-[var(--text-secondary)]">{title}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((opt) => {
           const isActive = selectedId === opt.id;
@@ -46,10 +44,10 @@ function FilterGroup({ title, options, selectedId, onSelect }: FilterGroupProps)
               type="button"
               aria-pressed={isActive}
               onClick={() => onSelect(opt.id)}
-              className={`border px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
                 isActive
-                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                  : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
+                  : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
               {opt.label}
@@ -72,8 +70,8 @@ export function OutfitFilters({
 }: OutfitFiltersProps) {
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-        <h2 className="font-serif text-xl font-medium text-[var(--text-primary)]">Filters</h2>
+      <div className="flex items-center justify-between pb-1">
+        <span className="text-xs font-medium text-[var(--text-tertiary)]">Refine archive</span>
         <Button variant="ghost" size="sm" onClick={onClearAll}>
           Clear All
         </Button>
@@ -87,7 +85,7 @@ export function OutfitFilters({
       />
 
       <FilterGroup
-        title="Style"
+        title="Style Aesthetic"
         options={FASHION_STYLES}
         selectedId={filters.style}
         onSelect={(id) => onStyleChange(id as FashionStyle)}

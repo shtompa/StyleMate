@@ -56,22 +56,20 @@ function PreferencesEditor({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-8 border border-[var(--border)] bg-[var(--bg-secondary)] p-6 sm:p-8"
+      className="space-y-8 rounded-[24px] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-9"
     >
       <fieldset>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-          Category
-        </legend>
-        <div className="flex gap-3">
+        <legend className="mb-3 text-xs font-medium text-[var(--text-secondary)]">Category</legend>
+        <div className="flex flex-wrap gap-2.5">
           {FASHION_CATEGORIES.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setCategory(item.id)}
-              className={`border px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] ${
+              className={`rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                 category === item.id
-                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                  : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-primary)]"
+                  : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
               {item.label}
@@ -81,7 +79,7 @@ function PreferencesEditor({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+        <legend className="mb-3 text-xs font-medium text-[var(--text-secondary)]">
           Preferred Styles
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -90,10 +88,10 @@ function PreferencesEditor({
               key={item.id}
               type="button"
               onClick={() => setStyles((prev) => toggleInList(prev, item.id))}
-              className={`border px-3.5 py-2 text-xs font-medium ${
+              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                 styles.includes(item.id)
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--bg-primary)]"
-                  : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                  ? "bg-[var(--accent)] text-white"
+                  : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
               {item.label}
@@ -103,7 +101,7 @@ function PreferencesEditor({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+        <legend className="mb-3 text-xs font-medium text-[var(--text-secondary)]">
           Preferred Occasions
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -112,10 +110,10 @@ function PreferencesEditor({
               key={item.id}
               type="button"
               onClick={() => setOccasions((prev) => toggleInList(prev, item.id))}
-              className={`border px-3.5 py-2 text-xs font-medium ${
+              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                 occasions.includes(item.id)
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--bg-primary)]"
-                  : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                  ? "bg-[var(--accent)] text-white"
+                  : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
               {item.label}
@@ -125,7 +123,7 @@ function PreferencesEditor({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+        <legend className="mb-3 text-xs font-medium text-[var(--text-secondary)]">
           Budget Range
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -134,10 +132,10 @@ function PreferencesEditor({
               key={tier.id}
               type="button"
               onClick={() => setTierId(tier.id)}
-              className={`border px-3.5 py-2 text-xs font-medium ${
+              className={`tabular-nums rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                 tierId === tier.id
-                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                  : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-primary)]"
+                  : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
               {tier.label}
@@ -147,7 +145,7 @@ function PreferencesEditor({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+        <legend className="mb-3 text-xs font-medium text-[var(--text-secondary)]">
           Preferred Colours
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -156,19 +154,24 @@ function PreferencesEditor({
               key={color.id}
               type="button"
               onClick={() => setColors((prev) => toggleInList(prev, color.id))}
-              className={`border px-3.5 py-2 text-xs font-medium ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                 colors.includes(color.id)
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--bg-primary)]"
-                  : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                  ? "bg-[var(--accent)] text-white"
+                  : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
+              <span
+                className="h-3.5 w-3.5 rounded-full ring-1 ring-black/15"
+                style={{ backgroundColor: color.swatch }}
+                aria-hidden="true"
+              />
               {color.label}
             </button>
           ))}
         </div>
       </fieldset>
 
-      <Button type="submit" disabled={isSaving}>
+      <Button type="submit" size="lg" disabled={isSaving}>
         {isSaving ? "Saving..." : "Save Preferences"}
       </Button>
     </form>
@@ -184,20 +187,20 @@ export function PreferencesForm() {
         <div className="mb-6">
           <Link
             href="/profile"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)] hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Profile
           </Link>
         </div>
 
-        <h1 className="mb-6 font-serif text-4xl font-medium text-[var(--text-primary)]">
+        <h1 className="mb-6 font-serif text-4xl font-normal tracking-[-0.02em] text-[var(--text-primary)] md:text-5xl">
           Manage Style Preferences
         </h1>
 
         {preferencesQuery.isLoading ? (
           <div aria-busy="true" className="space-y-4">
-            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-64 w-full rounded-[24px]" />
           </div>
         ) : preferencesQuery.error || !preferencesQuery.data ? (
           <ErrorState

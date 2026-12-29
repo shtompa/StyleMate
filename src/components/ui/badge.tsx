@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type BadgeVariant = "default" | "accent" | "subtle";
+type BadgeVariant = "default" | "accent" | "subtle" | "glass";
 
 interface BadgeProps {
   children: ReactNode;
@@ -10,16 +10,17 @@ interface BadgeProps {
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  default: "border border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-secondary)]",
-  accent: "border border-[var(--accent)] bg-[var(--accent)] text-[var(--bg-primary)]",
-  subtle: "border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-primary)]",
+  default: "bg-[var(--bg-secondary)] text-[var(--text-secondary)]",
+  accent: "bg-[var(--accent-soft)] text-[var(--accent)]",
+  subtle: "border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-primary)]",
+  glass: "bg-white/80 text-[var(--text-primary)] backdrop-blur-md shadow-[var(--shadow-soft)]",
 };
 
 export function Badge({ children, variant = "default", className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em]",
+        "inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium tracking-[-0.005em]",
         VARIANT_CLASSES[variant],
         className
       )}

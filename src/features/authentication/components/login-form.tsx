@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
+import { SafeImage } from "@/components/shared/safe-image";
 import { useAuth } from "@/features/authentication/hooks/use-auth";
 import { loginSchema, type LoginInput } from "@/features/authentication/schemas/auth.schema";
 
@@ -34,81 +35,103 @@ export function LoginForm() {
   }
 
   return (
-    <PageContainer className="py-12 md:py-20">
-      <div className="mx-auto max-w-md border border-[var(--border)] bg-[var(--bg-secondary)] p-8">
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-          Welcome Back
-        </p>
-        <h1 className="font-serif text-3xl font-medium text-[var(--text-primary)]">
-          Sign In to StyleMate
-        </h1>
-        <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          Demo account:{" "}
-          <span className="font-medium text-[var(--text-primary)]">aarav@stylemate.in</span> /{" "}
-          <span className="font-medium text-[var(--text-primary)]">Password123!</span>
-        </p>
+    <PageContainer className="py-10 md:py-16">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-[28px] bg-[var(--bg-elevated)] shadow-[var(--shadow-float)] lg:grid-cols-12">
+        <div className="relative hidden overflow-hidden lg:col-span-6 lg:block">
+          <SafeImage
+            src="/images/outfits/heritage-bandhgala-evening.jpg"
+            alt=""
+            width={864}
+            height={1152}
+            className="h-full w-full object-cover object-top"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#161412]/78 via-[#161412]/15 to-transparent"
+          />
+          <div className="absolute inset-x-8 bottom-8 text-white">
+            <p className="font-serif text-4xl font-normal leading-tight">
+              Your wardrobe, <span className="italic text-[var(--accent-obsidian)]">curated.</span>
+            </p>
+            <p className="mt-2 text-sm text-white/80">
+              Sync saved looks, style preferences, and personalized matches everywhere.
+            </p>
+          </div>
+        </div>
 
-        {loginMutation.error ? (
-          <p
-            role="alert"
-            className="mt-4 border border-[var(--accent)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--accent)]"
-          >
-            {loginMutation.error.message}
+        <div className="p-8 sm:p-12 lg:col-span-6">
+          <p className="mb-2 text-xs font-medium text-[var(--accent)]">Welcome back</p>
+          <h1 className="font-serif text-4xl font-normal tracking-[-0.02em] text-[var(--text-primary)]">
+            Sign In to StyleMate
+          </h1>
+          <p className="mt-3 rounded-[14px] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+            Demo account:{" "}
+            <span className="font-medium text-[var(--text-primary)]">aarav@stylemate.in</span> /{" "}
+            <span className="font-medium text-[var(--text-primary)]">Password123!</span>
           </p>
-        ) : null}
 
-        <form noValidate onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)]"
+          {loginMutation.error ? (
+            <p
+              role="alert"
+              className="mt-4 rounded-[14px] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent)]"
             >
-              Email
-            </label>
-            <input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              {...register("email")}
-              aria-invalid={Boolean(errors.email)}
-              className="w-full border border-[var(--border)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none"
-            />
-            {errors.email ? (
-              <p className="mt-1 text-xs text-[var(--accent)]">{errors.email.message}</p>
-            ) : null}
-          </div>
+              {loginMutation.error.message}
+            </p>
+          ) : null}
 
-          <div>
-            <label
-              htmlFor="login-password"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)]"
-            >
-              Password
-            </label>
-            <input
-              id="login-password"
-              type="password"
-              autoComplete="current-password"
-              {...register("password")}
-              aria-invalid={Boolean(errors.password)}
-              className="w-full border border-[var(--border)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none"
-            />
-            {errors.password ? (
-              <p className="mt-1 text-xs text-[var(--accent)]">{errors.password.message}</p>
-            ) : null}
-          </div>
+          <form noValidate onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
+            <div>
+              <label
+                htmlFor="login-email"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+              >
+                Email
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                {...register("email")}
+                aria-invalid={Boolean(errors.email)}
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+              />
+              {errors.email ? (
+                <p className="mt-1.5 text-xs text-[var(--accent)]">{errors.email.message}</p>
+              ) : null}
+            </div>
 
-          <Button type="submit" disabled={loginMutation.isPending} className="w-full">
-            {loginMutation.isPending ? "Signing In..." : "Sign In"}
-          </Button>
-        </form>
+            <div>
+              <label
+                htmlFor="login-password"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+              >
+                Password
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                autoComplete="current-password"
+                {...register("password")}
+                aria-invalid={Boolean(errors.password)}
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+              />
+              {errors.password ? (
+                <p className="mt-1.5 text-xs text-[var(--accent)]">{errors.password.message}</p>
+              ) : null}
+            </div>
 
-        <p className="mt-6 border-t border-[var(--border)] pt-4 text-center text-sm text-[var(--text-secondary)]">
-          New to StyleMate?{" "}
-          <Link href="/signup" className="font-semibold text-[var(--accent)] hover:underline">
-            Create an account
-          </Link>
-        </p>
+            <Button type="submit" size="lg" disabled={loginMutation.isPending} className="w-full">
+              {loginMutation.isPending ? "Signing In..." : "Sign In"}
+            </Button>
+          </form>
+
+          <p className="mt-6 border-t border-[var(--border)] pt-5 text-center text-sm text-[var(--text-secondary)]">
+            New to StyleMate?{" "}
+            <Link href="/signup" className="font-medium text-[var(--accent)] hover:underline">
+              Create an account
+            </Link>
+          </p>
+        </div>
       </div>
     </PageContainer>
   );

@@ -30,10 +30,10 @@ export function WishlistButton({
         type="button"
         aria-pressed={saved}
         onClick={() => toggleItem({ itemId, itemType, outfit, product })}
-        className={`inline-flex items-center gap-2 border px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] transition-colors ${
+        className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 active:scale-[0.98] ${
           saved
-            ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--bg-primary)]"
-            : "border-[var(--text-primary)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
+            ? "bg-[var(--accent)] text-white"
+            : "border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
         }`}
       >
         <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
@@ -48,11 +48,11 @@ export function WishlistButton({
       aria-pressed={saved}
       aria-label={saved ? `Remove ${itemLabel} from wishlist` : `Save ${itemLabel} to wishlist`}
       onClick={() => toggleItem({ itemId, itemType, outfit, product })}
-      className={`p-1.5 transition-colors ${
-        saved ? "text-[var(--accent)]" : "text-[var(--text-secondary)] hover:text-[var(--accent)]"
+      className={`flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200 active:scale-90 ${
+        saved ? "text-[var(--accent)]" : "text-[var(--text-primary)] hover:text-[var(--accent)]"
       }`}
     >
-      <Heart className={`h-5 w-5 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
+      <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
     </button>
   );
 }

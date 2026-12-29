@@ -1,19 +1,21 @@
+import { AnatomyScrollChapter } from "@/features/discovery/components/anatomy-scroll-chapter";
 import { CategoryCards } from "@/features/discovery/components/category-cards";
-import { EditorialMarquee } from "@/features/discovery/components/editorial-marquee";
 import { HeroSection } from "@/features/discovery/components/hero-section";
 import { OccasionGrid } from "@/features/discovery/components/occasion-grid";
-import { StyleCollections } from "@/features/discovery/components/style-collections";
+import { StyleMorphChapter } from "@/features/discovery/components/style-morph-chapter";
+import { StyleQuizTeaser } from "@/features/discovery/components/style-quiz-teaser";
 import { TrendingOutfits } from "@/features/discovery/components/trending-outfits";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <EditorialMarquee />
-      <TrendingOutfits />
       <OccasionGrid />
+      <AnatomyScrollChapter />
+      <TrendingOutfits />
+      <StyleMorphChapter />
       <CategoryCards />
-      <StyleCollections />
+      <StyleQuizTeaser />
     </>
   );
 }

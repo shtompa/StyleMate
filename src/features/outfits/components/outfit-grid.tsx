@@ -19,27 +19,31 @@ interface OutfitGridProps {
   onRetry?: () => void;
   emptyTitle?: string;
   emptyDescription?: string;
+  columns?: 3 | 4;
   renderWishlistAction?: (outfit: Outfit) => ReactNode;
   renderBadge?: (outfit: Outfit) => ReactNode;
 }
 
-export function OutfitGridSkeleton() {
+export function OutfitGridSkeleton({ columns = 3 }: { columns?: 3 | 4 }) {
+  const gridCols =
+    columns === 4
+      ? "grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4"
+      : "grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3";
+
   return (
     <div>
       <p className="sr-only" role="status">
         Loading curated outfits
       </p>
-      <div
-        aria-label="Loading outfits"
-        aria-busy="true"
-        className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {Array.from({ length: 6 }).map((_, index) => (
+      <div aria-label="Loading outfits" aria-busy="true" className={`grid ${gridCols}`}>
+        {Array.from({ length: columns === 4 ? 8 : 6 }).map((_, index) => (
           <div key={index} className="space-y-3">
-            <Skeleton className="aspect-[3/4] w-full border border-[var(--border)]" />
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-6 w-3/4" />
-            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="aspect-[3/4] w-full rounded-[var(--radius-media)]" />
+            <div className="flex items-center justify-between gap-4">
+              <Skeleton className="h-4 w-2/3 rounded-full" />
+              <Skeleton className="h-4 w-16 rounded-full" />
+            </div>
+            <Skeleton className="h-3 w-1/2 rounded-full" />
           </div>
         ))}
       </div>
@@ -54,13 +58,14 @@ export function OutfitGrid({
   onRetry,
   emptyTitle = "No outfits found",
   emptyDescription = "Try adjusting your filters or explore our full curated archive.",
+  columns = 3,
   renderWishlistAction,
   renderBadge,
 }: OutfitGridProps) {
   const [quickViewOutfit, setQuickViewOutfit] = useState<Outfit | null>(null);
 
   if (isLoading) {
-    return <OutfitGridSkeleton />;
+    return <OutfitGridSkeleton columns={columns} />;
   }
 
   if (error) {
@@ -78,9 +83,14 @@ export function OutfitGrid({
     );
   }
 
+  const gridCols =
+    columns === 4
+      ? "grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4"
+      : "grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3";
+
   return (
     <>
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid ${gridCols}`}>
         {outfits.map((outfit, index) => (
           <OutfitCard
             key={outfit.id}
@@ -99,38 +109,35 @@ export function OutfitGrid({
         title={quickViewOutfit?.name ?? "Outfit Quick View"}
       >
         {quickViewOutfit ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-5">
-              <div className="aspect-[3/4] overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)] sm:col-span-2">
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-5">
+              <div className="aspect-[3/4] overflow-hidden rounded-[var(--radius-media)] bg-[var(--bg-secondary)] sm:col-span-2">
                 <SafeImage
                   src={quickViewOutfit.imageUrl}
                   alt={quickViewOutfit.name}
-                  width={300}
-                  height={400}
-                  className="h-full w-full object-cover"
+                  width={360}
+                  height={480}
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
-              <div className="space-y-3 sm:col-span-3">
+              <div className="space-y-4 sm:col-span-3">
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                   {quickViewOutfit.description}
                 </p>
-                <div className="border-t border-[var(--border)] pt-3">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
-                    Included Pieces ({quickViewOutfit.products.length})
+                <div className="space-y-2.5 border-t border-[var(--border)] pt-4">
+                  <p className="text-xs font-medium text-[var(--accent)]">
+                    Included pieces ({quickViewOutfit.products.length})
                   </p>
-                  <ul className="space-y-2 text-xs">
+                  <ul className="divide-y divide-[var(--border)] text-xs">
                     {quickViewOutfit.products.map((product) => (
-                      <li
-                        key={product.id}
-                        className="flex items-center justify-between border-b border-[var(--border)]/60 pb-1.5"
-                      >
+                      <li key={product.id} className="flex items-center justify-between py-2.5">
                         <div>
                           <p className="font-medium text-[var(--text-primary)]">{product.name}</p>
                           <p className="text-[11px] text-[var(--text-secondary)]">
                             {product.brand}
                           </p>
                         </div>
-                        <PriceDisplay amount={product.price} />
+                        <PriceDisplay amount={product.price} className="tabular-nums font-medium" />
                       </li>
                     ))}
                   </ul>
@@ -138,17 +145,18 @@ export function OutfitGrid({
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[var(--border)] pt-4">
+            <div className="flex items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
               <div className="text-xs text-[var(--text-secondary)]">
-                Est. Total:{" "}
-                <span className="font-semibold text-[var(--text-primary)]">
-                  <PriceDisplay amount={quickViewOutfit.estimatedPrice} />
-                </span>
+                Est. Total{" "}
+                <PriceDisplay
+                  amount={quickViewOutfit.estimatedPrice}
+                  className="tabular-nums ml-1 text-base font-semibold text-[var(--text-primary)]"
+                />
               </div>
               <Link
                 href={`/outfits/${quickViewOutfit.slug}`}
                 onClick={() => setQuickViewOutfit(null)}
-                className="inline-flex items-center gap-1.5 border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent-hover)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-xs font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)]"
               >
                 Inspect Full Look
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

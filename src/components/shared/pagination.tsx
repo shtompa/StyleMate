@@ -13,21 +13,13 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
-    <nav
-      aria-label="Pagination"
-      className="mt-10 flex items-center justify-center gap-2 border-t border-[var(--border)] pt-6"
-    >
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={page <= 1}
-        onClick={() => onPageChange(page - 1)}
-      >
+    <nav aria-label="Pagination" className="mt-14 flex items-center justify-center gap-2 pt-6">
+      <Button variant="ghost" size="sm" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         Prev<span className="sr-only"> page</span>
       </Button>
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 rounded-full bg-[var(--bg-secondary)] p-1">
         {pages.map((item) => {
           const isCurrent = item === page;
           return (
@@ -36,10 +28,10 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
               type="button"
               aria-current={isCurrent ? "page" : undefined}
               onClick={() => onPageChange(item)}
-              className={`h-9 w-9 border text-xs font-semibold transition-colors ${
+              className={`tabular-nums h-8 w-8 rounded-full text-xs font-medium transition-colors ${
                 isCurrent
-                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                  : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {item}
@@ -49,7 +41,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       </div>
 
       <Button
-        variant="outline"
+        variant="ghost"
         size="sm"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}

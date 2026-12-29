@@ -6,6 +6,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/explore",
+  useRouter: () => ({ push: vi.fn() }),
 }));
 
 describe("Navigation chrome", () => {
