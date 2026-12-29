@@ -16,10 +16,10 @@ export function RevealBlock({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0.25, y: 12 }}
+      initial={{ opacity: 1, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.02 }}
-      transition={{ duration: 0.35, delay, ease: EASE }}
+      transition={{ duration: 0.42, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -64,11 +64,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 1, y: 16 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.45, ease: EASE },
+          transition: { duration: 0.42, ease: EASE },
         },
       }}
       className={className}
