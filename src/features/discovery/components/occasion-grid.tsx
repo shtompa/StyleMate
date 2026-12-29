@@ -1,17 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
-import { StaggerGrid, StaggerItem } from "@/components/motion/motion-primitives";
 import { SafeImage } from "@/components/shared/safe-image";
 import { OCCASIONS } from "@/config/taxonomy";
 
 const OCCASION_NOTES: Record<(typeof OCCASIONS)[number]["id"], string> = {
-  everyday: "Effortless daily staples",
-  office: "Tailored weekday polish",
-  "date-night": "Refined evening ease",
-  party: "Statement silhouettes",
-  wedding: "Heritage & celebration",
-  travel: "Breathable capsule sets",
+  everyday: "Daily staples",
+  office: "Weekday polish",
+  "date-night": "Evening ease",
+  party: "Statement layers",
+  wedding: "Festive heritage",
+  travel: "Light capsules",
 };
 
 const OCCASION_IMAGES: Record<(typeof OCCASIONS)[number]["id"], string> = {
@@ -25,63 +24,59 @@ const OCCASION_IMAGES: Record<(typeof OCCASIONS)[number]["id"], string> = {
 
 export function OccasionGrid() {
   return (
-    <section className="border-b border-[var(--border)] bg-[var(--bg-secondary)]/55 py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <PageContainer>
-        <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-              Dress With Intention
-            </p>
-            <h2 className="font-serif text-3xl font-medium text-[var(--text-primary)] md:text-4xl">
-              Shop by Occasion
+            <p className="mb-1.5 text-xs font-medium text-[var(--accent)]">Dress with intention</p>
+            <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-[var(--text-primary)] md:text-5xl">
+              Shop by occasion
             </h2>
           </div>
-          <p className="max-w-sm text-sm text-[var(--text-secondary)]">
-            Every formula is calibrated around dress code, weather, and movement across the
-            calendar.
-          </p>
+          <Link
+            href="/explore"
+            className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+          >
+            All occasions
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        <StaggerGrid className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-          {OCCASIONS.map((occasion, idx) => (
-            <StaggerItem key={occasion.id}>
-              <Link
-                href={`/explore?occasion=${occasion.id}`}
-                className="group relative block aspect-[3/4] overflow-hidden border border-[var(--border)] bg-[var(--bg-obsidian)] transition-colors hover:border-[var(--accent)]"
-              >
+        {/* Clean horizontal editorial rail on mobile, spacious 3×2 / 6-col on desktop */}
+        <div className="scroll-view-reveal flex gap-4 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
+          {OCCASIONS.map((occasion) => (
+            <Link
+              key={occasion.id}
+              href={`/explore?occasion=${occasion.id}`}
+              className="group w-[176px] shrink-0 sm:w-auto"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-media)] bg-[var(--bg-secondary)]">
                 <SafeImage
                   src={OCCASION_IMAGES[occasion.id]}
                   alt=""
                   width={360}
                   height={480}
-                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 17vw"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  sizes="(max-width: 640px) 176px, (max-width: 1024px) 33vw, 17vw"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                 />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121110]/95 via-[#121110]/35 to-[#121110]/10"
-                  aria-hidden="true"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-4">
-                  <span className="mb-1 font-mono text-[10px] tracking-[0.12em] text-[var(--accent-obsidian)]">
-                    0{idx + 1}
-                  </span>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-serif text-xl font-medium text-[var(--text-obsidian)]">
-                      {occasion.label}
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-[var(--text-obsidian)] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[var(--accent-obsidian)]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="mt-1 text-[11px] text-[var(--text-obsidian-muted)]">
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-2 px-0.5">
+                <div>
+                  <p className="text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                    {occasion.label}
+                  </p>
+                  <p className="text-xs text-[var(--text-tertiary)]">
                     {OCCASION_NOTES[occasion.id]}
                   </p>
                 </div>
-              </Link>
-            </StaggerItem>
+                <ArrowRight
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[var(--accent)]"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
           ))}
-        </StaggerGrid>
+        </div>
       </PageContainer>
     </section>
   );
