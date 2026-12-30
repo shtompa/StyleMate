@@ -10,7 +10,7 @@ interface OutfitCardProps {
   outfit: Outfit;
   wishlistSlot?: ReactNode;
   badgeSlot?: ReactNode;
-  priority?: boolean;
+  preload?: boolean;
   onQuickView?: (outfit: Outfit) => void;
 }
 
@@ -18,7 +18,7 @@ export function OutfitCard({
   outfit,
   wishlistSlot,
   badgeSlot,
-  priority = false,
+  preload = false,
   onQuickView,
 }: OutfitCardProps) {
   const primaryStyle =
@@ -41,8 +41,8 @@ export function OutfitCard({
             alt=""
             width={600}
             height={800}
-            priority={priority}
-            fetchPriority={priority ? "high" : undefined}
+            preload={preload}
+            fetchPriority={preload ? "high" : undefined}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />

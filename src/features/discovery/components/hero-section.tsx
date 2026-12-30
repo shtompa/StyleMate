@@ -297,7 +297,7 @@ export function HeroSection() {
                       alt={activeLook.alt}
                       width={864}
                       height={1152}
-                      priority={activeLookIndex === 0}
+                      preload={activeLookIndex === 0}
                       fetchPriority={activeLookIndex === 0 ? "high" : undefined}
                       sizes="(max-width: 1024px) 100vw, 660px"
                       className="h-full w-full object-cover object-top"

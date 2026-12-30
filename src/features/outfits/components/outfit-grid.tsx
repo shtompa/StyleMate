@@ -95,7 +95,7 @@ export function OutfitGrid({
           <OutfitCard
             key={outfit.id}
             outfit={outfit}
-            priority={index === 0}
+            preload={index === 0}
             onQuickView={setQuickViewOutfit}
             wishlistSlot={renderWishlistAction ? renderWishlistAction(outfit) : undefined}
             badgeSlot={renderBadge ? renderBadge(outfit) : undefined}

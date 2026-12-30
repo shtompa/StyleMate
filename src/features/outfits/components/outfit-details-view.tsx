@@ -120,7 +120,7 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
               alt={outfit.name}
               width={864}
               height={1152}
-              priority
+              preload
               fetchPriority="high"
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="h-full w-full object-cover object-top"
