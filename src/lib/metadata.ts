@@ -26,7 +26,7 @@ export function buildPageMetadata({
   path,
   image,
 }: PageMetadataInput): Metadata {
-  const images = image
+  const ogImages = image
     ? [
         {
           url: image.url,
@@ -35,7 +35,16 @@ export function buildPageMetadata({
           alt: image.alt,
         },
       ]
-    : undefined;
+    : [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${SITE_NAME} — Curated Outfit Discovery & Personal Styling`,
+        },
+      ];
+
+  const twitterImages = image ? [image.url] : ["/twitter-image"];
 
   return {
     title,
@@ -47,13 +56,13 @@ export function buildPageMetadata({
       url: path,
       siteName: SITE_NAME,
       type: "website",
-      ...(images ? { images } : {}),
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
-      ...(images ? { images: images.map((img) => img.url) } : {}),
+      images: twitterImages,
     },
   };
 }

@@ -398,7 +398,7 @@ export function HeroSection() {
                             <div className="min-w-0">
                               <p className="truncate text-sm font-medium">{piece.name}</p>
                               <p
-                                className={`truncate text-xs ${
+                                className={`truncate text-xs font-medium ${
                                   isSelected
                                     ? "text-[var(--text-obsidian-muted)]"
                                     : "text-[var(--text-secondary)]"

@@ -87,6 +87,10 @@ a,
   touch-action: manipulation;
 }
 
+option {
+  font-weight: 500;
+}
+
 code,
 kbd,
 pre,

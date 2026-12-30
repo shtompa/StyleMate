@@ -128,7 +128,7 @@ export function OutfitGrid({
                   <p className="text-xs font-medium text-[var(--accent)]">
                     Included pieces ({quickViewOutfit.products.length})
                   </p>
-                  <ul className="divide-y divide-[var(--border)] text-xs">
+                  <ul className="divide-y divide-[var(--border)] text-xs font-medium">
                     {quickViewOutfit.products.map((product) => (
                       <li key={product.id} className="flex items-center justify-between py-2.5">
                         <div>
@@ -146,7 +146,7 @@ export function OutfitGrid({
             </div>
 
             <div className="flex items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
-              <div className="text-xs text-[var(--text-secondary)]">
+              <div className="text-xs font-medium text-[var(--text-secondary)]">
                 Est. Total{" "}
                 <PriceDisplay
                   amount={quickViewOutfit.estimatedPrice}

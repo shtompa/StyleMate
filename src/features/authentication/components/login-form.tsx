@@ -68,8 +68,7 @@ export function LoginForm() {
             <code className="font-mono font-medium text-[var(--text-primary)]">
               aarav@stylemate.in
             </code>{" "}
-            /{" "}
-            <code className="font-mono font-medium text-[var(--text-primary)]">Password123!</code>
+            / <code className="font-mono font-medium text-[var(--text-primary)]">Password123!</code>
           </p>
 
           {loginMutation.error ? (

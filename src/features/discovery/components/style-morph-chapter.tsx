@@ -229,7 +229,9 @@ export function StyleMorphChapter() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <h3 className="font-serif text-2xl font-normal">{world.title}</h3>
-                    <p className="text-xs text-[var(--text-obsidian-muted)]">{world.subtitle}</p>
+                    <p className="text-xs font-medium text-[var(--text-obsidian-muted)]">
+                      {world.subtitle}
+                    </p>
                   </div>
                 </div>
               </Link>

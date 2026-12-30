@@ -91,7 +91,7 @@ export function OutfitCard({
               {outfit.name}
             </Link>
           </h3>
-          <p className="truncate text-xs text-[var(--text-secondary)]">
+          <p className="truncate text-xs font-medium text-[var(--text-secondary)]">
             {[primaryStyle, ...occasionLabels].filter(Boolean).join(" · ")}
           </p>
         </div>

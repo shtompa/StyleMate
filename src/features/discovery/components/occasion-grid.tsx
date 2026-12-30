@@ -65,7 +65,7 @@ export function OccasionGrid() {
                   <p className="text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
                     {occasion.label}
                   </p>
-                  <p className="text-xs text-[var(--text-tertiary)]">
+                  <p className="text-xs font-medium text-[var(--text-tertiary)]">
                     {OCCASION_NOTES[occasion.id]}
                   </p>
                 </div>

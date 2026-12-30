@@ -78,7 +78,7 @@ export function Footer() {
                 Profile &amp; Preferences
               </Link>
             </div>
-            <p className="text-xs text-[var(--text-obsidian-muted)]">
+            <p className="text-xs font-medium text-[var(--text-obsidian-muted)]">
               © {new Date().getFullYear()} StyleMate. Editorial Fashion Discovery.
             </p>
           </div>

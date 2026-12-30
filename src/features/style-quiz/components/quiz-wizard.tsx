@@ -418,12 +418,7 @@ export function QuizWizard() {
               Back
             </Button>
 
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={handleNext}
-              className="px-4 sm:px-7"
-            >
+            <Button variant="primary" size="lg" onClick={handleNext} className="px-4 sm:px-7">
               {step === 5 ? (
                 <>
                   See My Recommendations
