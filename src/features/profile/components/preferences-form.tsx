@@ -80,6 +80,7 @@ function PreferencesEditor({
             <button
               key={item.id}
               type="button"
+              aria-pressed={category === item.id}
               onClick={() => setCategory(item.id)}
               className={`shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                 category === item.id
@@ -102,6 +103,7 @@ function PreferencesEditor({
             <button
               key={item.id}
               type="button"
+              aria-pressed={styles.includes(item.id)}
               onClick={() => setStyles((prev) => toggleInList(prev, item.id))}
               className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-[background-color,color,box-shadow] ${
                 styles.includes(item.id)
@@ -124,6 +126,7 @@ function PreferencesEditor({
             <button
               key={item.id}
               type="button"
+              aria-pressed={occasions.includes(item.id)}
               onClick={() => setOccasions((prev) => toggleInList(prev, item.id))}
               className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-[background-color,color,box-shadow] ${
                 occasions.includes(item.id)
@@ -146,6 +149,7 @@ function PreferencesEditor({
             <button
               key={tier.id}
               type="button"
+              aria-pressed={tierId === tier.id}
               onClick={() => setTierId(tier.id)}
               className={`tabular-nums shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                 tierId === tier.id
@@ -168,6 +172,7 @@ function PreferencesEditor({
             <button
               key={color.id}
               type="button"
+              aria-pressed={colors.includes(color.id)}
               onClick={() => setColors((prev) => toggleInList(prev, color.id))}
               className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-[background-color,color,box-shadow] ${
                 colors.includes(color.id)

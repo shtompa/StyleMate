@@ -243,7 +243,7 @@ export function HeroSection() {
             {/* Pill plate selector */}
             <div className="mb-5 flex justify-center">
               <div
-                className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[var(--bg-secondary)] p-1 no-scrollbar"
+                className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-[18px] bg-[var(--bg-secondary)] p-1 sm:flex-nowrap sm:rounded-full"
                 role="group"
                 aria-label="Featured lookbook selector"
               >
@@ -344,8 +344,8 @@ export function HeroSection() {
                       })}
                     </div>
 
-                    {/* Floating glass quick label */}
-                    <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                    {/* Floating glass quick label (top edge so bottom footwear pin stays unobstructed) */}
+                    <div className="pointer-events-none absolute left-4 right-4 top-4 flex items-start justify-between gap-3">
                       <div className="rounded-full bg-[var(--overlay-pill)] px-4 py-2 text-xs font-medium text-[var(--text-obsidian)] backdrop-blur-md">
                         Tap a numbered pin to inspect each piece
                       </div>

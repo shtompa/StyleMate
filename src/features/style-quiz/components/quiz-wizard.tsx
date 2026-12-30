@@ -412,13 +412,18 @@ export function QuizWizard() {
             </motion.div>
           </div>
 
-          <div className="mt-10 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-6">
-            <Button variant="outline" onClick={handleBack} disabled={step === 1}>
+          <div className="mt-10 flex flex-col-reverse gap-3 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <Button
+              variant="outline"
+              onClick={handleBack}
+              disabled={step === 1}
+              className="w-full sm:w-auto"
+            >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
             </Button>
 
-            <Button variant="primary" size="lg" onClick={handleNext} className="px-4 sm:px-7">
+            <Button variant="primary" size="lg" onClick={handleNext} className="w-full sm:w-auto">
               {step === 5 ? (
                 <>
                   See My Recommendations
