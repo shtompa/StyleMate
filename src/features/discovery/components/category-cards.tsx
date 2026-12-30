@@ -42,7 +42,7 @@ export function CategoryCards() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161412]/78 via-[#161412]/16 to-transparent"
+                  className="scrim-editorial-bottom pointer-events-none absolute inset-0"
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
                   <div className="max-w-sm">

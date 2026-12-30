@@ -25,7 +25,7 @@ export function StyleQuizTeaser() {
               <div className="pt-2">
                 <Link
                   href="/style-quiz"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-8 py-3.5 text-sm font-medium text-[var(--bg-primary)] transition-all hover:bg-[var(--accent)] active:scale-[0.98]"
+                  className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--text-primary)] px-8 py-3.5 text-sm font-medium text-[var(--bg-primary)] transition-[background-color,box-shadow,transform] hover:bg-[var(--accent)] hover:shadow-[var(--shadow-accent)] active:scale-[0.98]"
                 >
                   Start Style Quiz
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
