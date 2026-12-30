@@ -43,7 +43,7 @@ export function Drawer({ open, onClose, title, footer, children }: DrawerProps) 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#161412]/45 backdrop-blur-md md:items-stretch md:justify-end"
+          className="fade-group fixed inset-0 z-50 flex items-end justify-center bg-[var(--overlay-backdrop)] backdrop-blur-md md:items-stretch md:justify-end"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               onClose();
@@ -55,11 +55,11 @@ export function Drawer({ open, onClose, title, footer, children }: DrawerProps) 
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            initial={{ opacity: 0.7, y: 48 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0.4, y: 48 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="flex max-h-[86vh] w-full flex-col rounded-t-[28px] bg-[var(--bg-elevated)] shadow-[var(--shadow-overlay)] md:h-full md:max-h-none md:max-w-md md:rounded-none md:rounded-l-[24px]"
+            initial={{ y: 40 }}
+            animate={{ y: 0 }}
+            exit={{ y: 40 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="flex max-h-[86dvh] w-full flex-col rounded-t-[28px] bg-[var(--bg-elevated)] shadow-[var(--shadow-overlay)] md:h-full md:max-h-none md:max-w-md md:rounded-none md:rounded-l-[24px]"
           >
             {/* Mobile bottom-sheet grab handle */}
             <div className="flex justify-center pt-3 md:hidden" aria-hidden="true">

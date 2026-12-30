@@ -36,7 +36,7 @@ export function MockProvider({ children }: { children: ReactNode }) {
 
   if (!ready) {
     return (
-      <div className="min-h-screen bg-[var(--bg-primary)]" aria-busy="true">
+      <div className="min-h-svh bg-[var(--bg-primary)]" aria-busy="true">
         <span className="sr-only">Initializing application</span>
       </div>
     );

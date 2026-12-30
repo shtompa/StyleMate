@@ -28,7 +28,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
               type="button"
               aria-current={isCurrent ? "page" : undefined}
               onClick={() => onPageChange(item)}
-              className={`tabular-nums h-8 w-8 rounded-full text-xs font-medium transition-colors ${
+              className={`tabular-nums h-8 w-8 shrink-0 whitespace-nowrap rounded-full text-xs font-medium transition-colors ${
                 isCurrent
                   ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

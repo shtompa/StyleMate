@@ -28,7 +28,7 @@ export function EmptyState({
         <div className="mt-7">
           <Link
             href={actionHref}
-            className="inline-flex items-center rounded-full bg-[var(--text-primary)] px-7 py-3 text-sm font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)]"
+            className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--text-primary)] px-7 py-3 text-sm font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)] hover:shadow-[var(--shadow-accent)]"
           >
             {actionLabel}
           </Link>

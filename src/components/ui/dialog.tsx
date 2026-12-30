@@ -42,7 +42,7 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#161412]/45 p-0 backdrop-blur-md sm:items-center sm:p-6"
+          className="fade-group fixed inset-0 z-50 flex items-end justify-center bg-[var(--overlay-backdrop)] p-0 backdrop-blur-md sm:items-center sm:p-6"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               onClose();
@@ -54,11 +54,11 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            initial={{ opacity: 0, y: 28, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.97 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-[24px] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-overlay)] sm:rounded-[24px] sm:p-7"
+            initial={{ y: 24, scale: 0.98 }}
+            animate={{ y: 0, scale: 1 }}
+            exit={{ y: 16, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-[24px] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-overlay)] sm:rounded-[24px] sm:p-7"
           >
             <div className="mb-5 flex items-center justify-between gap-4">
               <h2

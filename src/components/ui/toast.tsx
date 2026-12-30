@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { AlertCircle, X } from "lucide-react";
 
 interface ToastMessage {
   id: string;
@@ -41,29 +41,40 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="fixed bottom-20 right-4 z-50 flex flex-col gap-2 md:bottom-6"
+        className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col gap-2 md:bottom-6"
       >
-        {toasts.map((toast) => (
-          <div
-            key={toast.id}
-            role="status"
-            className={`flex items-center justify-between gap-4 border px-4 py-3 text-sm ${
-              toast.tone === "error"
-                ? "border-[var(--accent)] bg-[var(--bg-primary)] text-[var(--accent)]"
-                : "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]"
-            }`}
-          >
-            <span>{toast.text}</span>
-            <button
-              type="button"
-              onClick={() => dismiss(toast.id)}
-              aria-label="Dismiss notification"
-              className="opacity-75 hover:opacity-100"
+        {toasts.map((toast) => {
+          const isError = toast.tone === "error";
+          return (
+            <div
+              key={toast.id}
+              role={isError ? "alert" : "status"}
+              className={`flex items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-sm font-medium ${
+                isError
+                  ? "border-[var(--accent)] bg-[var(--bg-elevated)] text-[var(--accent)] shadow-[var(--shadow-accent)]"
+                  : "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-float)]"
+              }`}
             >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        ))}
+              <span className="flex items-center gap-2">
+                {isError ? (
+                  <>
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="font-semibold">Error: </span>
+                  </>
+                ) : null}
+                <span>{toast.text}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => dismiss(toast.id)}
+                aria-label="Dismiss notification"
+                className="shrink-0 rounded-full p-1 transition-opacity hover:opacity-75"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          );
+        })}
       </div>
     </ToastContext.Provider>
   );
