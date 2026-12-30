@@ -125,7 +125,7 @@ export function AnatomyScrollChapter() {
 
           <Link
             href="/outfits/linen-summer-tailoring"
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-3 text-xs font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)]"
+            className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--text-primary)] px-6 py-3 text-xs font-medium text-[var(--bg-primary)] transition-[background-color,box-shadow] hover:bg-[var(--accent)] hover:shadow-[var(--shadow-accent)]"
           >
             Shop This Formula
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -133,13 +133,13 @@ export function AnatomyScrollChapter() {
         </div>
 
         {/* Desktop Pinned Apple-Style Scrollytelling Stage */}
-        <div ref={containerRef} className="relative hidden md:block md:h-[220vh]">
-          <div className="sticky top-20 grid min-h-[70vh] grid-cols-12 items-center gap-8 lg:gap-12">
+        <div ref={containerRef} className="relative hidden md:block md:h-[220svh]">
+          <div className="sticky top-20 grid min-h-[70svh] grid-cols-12 items-center gap-8 lg:gap-12">
             {/* Pinned Image Camera Stage */}
-            <div className="relative col-span-6 mx-auto aspect-[3/4] max-h-[74vh] w-full max-w-[540px] overflow-hidden rounded-[24px] bg-[#e9e4db] shadow-[var(--shadow-float)]">
+            <div className="fade-group relative col-span-6 mx-auto aspect-[3/4] max-h-[74svh] w-full max-w-[540px] overflow-hidden rounded-[24px] bg-[var(--bg-media)] shadow-[var(--shadow-float)]">
               <motion.div
                 style={{ scale: imageScale, y: imageY }}
-                className="relative h-full w-full will-change-transform"
+                className="relative h-full w-full"
               >
                 <SafeImage
                   src="/images/outfits/linen-summer-tailoring.jpg"
@@ -157,10 +157,10 @@ export function AnatomyScrollChapter() {
                       key={pin.label}
                       style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
                       aria-hidden="true"
-                      className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-semibold transition-all duration-300 ${
+                      className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-semibold transition-[background-color,color,box-shadow,transform] duration-300 ${
                         isHighlighted
-                          ? "scale-125 bg-[var(--accent)] text-white shadow-lg ring-4 ring-white/60"
-                          : "scale-90 bg-[#161412]/55 text-white/90"
+                          ? "scale-125 bg-[var(--accent)] text-white shadow-[var(--shadow-accent)] ring-4 ring-white/60"
+                          : "scale-90 bg-[var(--overlay-pill)] text-[var(--text-obsidian)]"
                       }`}
                     >
                       {idx + 1}
@@ -169,8 +169,8 @@ export function AnatomyScrollChapter() {
                 })}
               </motion.div>
 
-              {/* Floating translucent caption pill */}
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-[#161412]/68 px-4 py-2 text-xs text-white backdrop-blur-md">
+              {/* Floating translucent caption pill (>= 4.88:1 for accent-obsidian over #fff) */}
+              <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-full bg-[var(--overlay-pill)] px-4 py-2 text-xs font-medium text-[var(--text-obsidian)] backdrop-blur-md">
                 <span>{activeChapter.label}</span>
                 <span className="tabular-nums font-medium text-[var(--accent-obsidian)]">
                   {activeChapter.meta}
@@ -197,7 +197,7 @@ export function AnatomyScrollChapter() {
                   return (
                     <div
                       key={chapter.id}
-                      className={`rounded-[20px] p-5 transition-all duration-300 ${
+                      className={`rounded-[20px] p-5 transition-[background-color,box-shadow] duration-300 ${
                         isActive
                           ? "bg-[var(--bg-elevated)] shadow-[var(--shadow-soft)] ring-1 ring-[var(--border)]"
                           : "bg-transparent"
@@ -235,7 +235,7 @@ export function AnatomyScrollChapter() {
 
         {/* Mobile Graceful Stacked Editorial Fallback (zero scroll trap) */}
         <div className="space-y-6 md:hidden">
-          <div className="overflow-hidden rounded-[20px] bg-[#e9e4db]">
+          <div className="overflow-hidden rounded-[20px] bg-[var(--bg-media)]">
             <SafeImage
               src="/images/outfits/linen-summer-tailoring.jpg"
               alt="Linen Summer Tailoring full-body outfit"

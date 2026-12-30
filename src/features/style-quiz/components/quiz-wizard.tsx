@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
 import { SafeImage } from "@/components/shared/safe-image";
@@ -124,9 +124,9 @@ export function QuizWizard() {
             className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]"
           >
             <motion.div
-              className="h-full rounded-full bg-[var(--accent)]"
+              className="h-full origin-left rounded-full bg-[var(--accent)]"
               initial={false}
-              animate={{ width: `${progressPercent}%` }}
+              animate={{ scaleX: progressPercent / 100 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
@@ -145,14 +145,19 @@ export function QuizWizard() {
 
           {validationError ? (
             <p
+              id="quiz-step-error"
               role="alert"
-              className="mt-5 rounded-full bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-medium text-[var(--accent)]"
+              className="mt-5 flex items-center gap-2 rounded-[14px] bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-medium text-[var(--accent)]"
             >
-              {validationError}
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="font-semibold">Error: </span>
+                {validationError}
+              </span>
             </p>
           ) : null}
 
-          <div className="mt-8 overflow-hidden">
+          <div className="mt-8 overflow-hidden p-1">
             <motion.div
               key={step}
               initial={{ opacity: 0, x: 16 }}
@@ -161,16 +166,19 @@ export function QuizWizard() {
             >
               {/* Step 1: Visual Category Cards */}
               {step === 1 ? (
-                <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <fieldset
+                  aria-describedby={validationError ? "quiz-step-error" : undefined}
+                  className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+                >
                   <legend className="sr-only">Category</legend>
                   {FASHION_CATEGORIES.map((category) => {
                     const checked = answers.category === category.id;
                     return (
                       <label
                         key={category.id}
-                        className={`group relative cursor-pointer overflow-hidden rounded-[20px] transition-all duration-300 ${
+                        className={`group relative cursor-pointer overflow-hidden rounded-[20px] transition-[box-shadow] duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--accent)] ${
                           checked
-                            ? "ring-2 ring-[var(--accent)] shadow-[var(--shadow-float)]"
+                            ? "ring-2 ring-[var(--accent)] shadow-[var(--shadow-accent)]"
                             : "ring-1 ring-[var(--border)] hover:ring-[var(--text-primary)]"
                         }`}
                       >
@@ -193,16 +201,13 @@ export function QuizWizard() {
                             height={650}
                             className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                           />
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-[#161412]/72 via-transparent to-transparent"
-                          />
+                          <div aria-hidden="true" className="scrim-card-bottom absolute inset-0" />
                           <div className="absolute right-4 top-4">
                             <span
-                              className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-all ${
+                              className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-[background-color,color,transform] ${
                                 checked
                                   ? "scale-105 bg-[var(--accent)] text-white"
-                                  : "bg-white/75 text-transparent"
+                                  : "bg-[var(--glass-light)] text-transparent"
                               }`}
                             >
                               <Check className="h-4 w-4" aria-hidden="true" />
@@ -220,16 +225,19 @@ export function QuizWizard() {
 
               {/* Step 2: Visual Style Aesthetic Cards */}
               {step === 2 ? (
-                <fieldset className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                <fieldset
+                  aria-describedby={validationError ? "quiz-step-error" : undefined}
+                  className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+                >
                   <legend className="sr-only">Preferred Fashion Styles</legend>
                   {FASHION_STYLES.map((style) => {
                     const checked = answers.styles.includes(style.id);
                     return (
                       <label
                         key={style.id}
-                        className={`group relative cursor-pointer overflow-hidden rounded-[18px] transition-all duration-200 ${
+                        className={`group relative cursor-pointer overflow-hidden rounded-[18px] transition-[box-shadow] duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--accent)] ${
                           checked
-                            ? "ring-2 ring-[var(--accent)] shadow-[var(--shadow-soft)]"
+                            ? "ring-2 ring-[var(--accent)] shadow-[var(--shadow-accent)]"
                             : "ring-1 ring-[var(--border)] hover:ring-[var(--text-primary)]"
                         }`}
                       >
@@ -250,15 +258,12 @@ export function QuizWizard() {
                             height={426}
                             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
                           />
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-[#161412]/78 via-[#161412]/10 to-transparent"
-                          />
+                          <div aria-hidden="true" className="scrim-card-bottom absolute inset-0" />
                           <span
-                            className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-md transition-all ${
+                            className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-md transition-[background-color,color] ${
                               checked
                                 ? "bg-[var(--accent)] text-white"
-                                : "bg-white/75 text-transparent"
+                                : "bg-[var(--glass-light)] text-transparent"
                             }`}
                           >
                             <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -275,16 +280,19 @@ export function QuizWizard() {
 
               {/* Step 3: Visual Occasion Cards */}
               {step === 3 ? (
-                <fieldset className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                <fieldset
+                  aria-describedby={validationError ? "quiz-step-error" : undefined}
+                  className="grid grid-cols-2 gap-4 sm:grid-cols-3"
+                >
                   <legend className="sr-only">Preferred Occasions</legend>
                   {OCCASIONS.map((occasion) => {
                     const checked = answers.occasions.includes(occasion.id);
                     return (
                       <label
                         key={occasion.id}
-                        className={`group relative cursor-pointer overflow-hidden rounded-[18px] transition-all duration-200 ${
+                        className={`group relative cursor-pointer overflow-hidden rounded-[18px] transition-[box-shadow] duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--accent)] ${
                           checked
-                            ? "ring-2 ring-[var(--accent)] shadow-[var(--shadow-soft)]"
+                            ? "ring-2 ring-[var(--accent)] shadow-[var(--shadow-accent)]"
                             : "ring-1 ring-[var(--border)] hover:ring-[var(--text-primary)]"
                         }`}
                       >
@@ -305,15 +313,12 @@ export function QuizWizard() {
                             height={300}
                             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
                           />
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-[#161412]/78 via-[#161412]/10 to-transparent"
-                          />
+                          <div aria-hidden="true" className="scrim-card-bottom absolute inset-0" />
                           <span
-                            className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-md transition-all ${
+                            className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-md transition-[background-color,color] ${
                               checked
                                 ? "bg-[var(--accent)] text-white"
-                                : "bg-white/75 text-transparent"
+                                : "bg-[var(--glass-light)] text-transparent"
                             }`}
                           >
                             <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -330,14 +335,17 @@ export function QuizWizard() {
 
               {/* Step 4: Clean Pill Budget Selector */}
               {step === 4 ? (
-                <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <fieldset
+                  aria-describedby={validationError ? "quiz-step-error" : undefined}
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                >
                   <legend className="sr-only">Target Outfit Budget</legend>
                   {BUDGET_TIERS.map((tier) => {
                     const checked = answers.budgetTierId === tier.id;
                     return (
                       <label
                         key={tier.id}
-                        className={`flex cursor-pointer items-center justify-between rounded-[18px] px-5 py-4 transition-all duration-200 ${
+                        className={`flex cursor-pointer items-center justify-between rounded-[18px] px-5 py-4 transition-[background-color,color,box-shadow] duration-200 ${
                           checked
                             ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
                             : "bg-[var(--bg-secondary)]/80 text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
@@ -363,14 +371,17 @@ export function QuizWizard() {
 
               {/* Step 5: Tactile Color Swatch Cards */}
               {step === 5 ? (
-                <fieldset className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                <fieldset
+                  aria-describedby={validationError ? "quiz-step-error" : undefined}
+                  className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+                >
                   <legend className="sr-only">Preferred Colours</legend>
                   {PREFERRED_COLORS.map((color) => {
                     const checked = answers.preferredColors.includes(color.id);
                     return (
                       <label
                         key={color.id}
-                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-[18px] px-4 py-4 transition-all duration-200 ${
+                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-[18px] px-4 py-4 transition-[background-color,color,box-shadow] duration-200 ${
                           checked
                             ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
                             : "bg-[var(--bg-secondary)]/80 text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
@@ -378,7 +389,7 @@ export function QuizWizard() {
                       >
                         <span className="flex items-center gap-3 text-sm font-medium">
                           <span
-                            className="h-6 w-6 shrink-0 rounded-full ring-1 ring-black/15"
+                            className="h-6 w-6 shrink-0 rounded-full ring-1 ring-[var(--border-strong)]"
                             style={{ backgroundColor: color.swatch }}
                             aria-hidden="true"
                           />
@@ -401,13 +412,18 @@ export function QuizWizard() {
             </motion.div>
           </div>
 
-          <div className="mt-10 flex items-center justify-between border-t border-[var(--border)] pt-6">
-            <Button variant="outline" onClick={handleBack} disabled={step === 1}>
+          <div className="mt-10 flex flex-col-reverse gap-3 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <Button
+              variant="outline"
+              onClick={handleBack}
+              disabled={step === 1}
+              className="w-full sm:w-auto"
+            >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
             </Button>
 
-            <Button variant="primary" size="lg" onClick={handleNext}>
+            <Button variant="primary" size="lg" onClick={handleNext} className="w-full sm:w-auto">
               {step === 5 ? (
                 <>
                   See My Recommendations

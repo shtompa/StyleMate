@@ -15,6 +15,7 @@ export function ErrorState({ title = "Something went wrong", message, onRetry }:
     >
       <AlertCircle className="mx-auto mb-3 h-6 w-6 text-[var(--accent)]" aria-hidden="true" />
       <h3 className="font-serif text-3xl font-normal tracking-[-0.02em] text-[var(--text-primary)]">
+        <span className="sr-only">Error: </span>
         {title}
       </h3>
       <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-secondary)]">{message}</p>

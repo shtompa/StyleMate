@@ -154,17 +154,13 @@ export function ExploreView() {
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
               Filters
               {activeChips.length > 0 ? (
-                <span className="tabular-nums ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-semibold text-white">
+                <span className="tabular-nums ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[11px] font-semibold text-white">
                   {activeChips.length}
                 </span>
               ) : null}
             </Button>
 
-            <OutfitSearchBar
-              key={filters.q ?? ""}
-              initialValue={filters.q ?? ""}
-              onSearch={setSearchQuery}
-            />
+            <OutfitSearchBar initialValue={filters.q ?? ""} onSearch={setSearchQuery} />
           </div>
 
           <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar md:justify-end">
@@ -182,7 +178,7 @@ export function ExploreView() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setCategory(isActive ? undefined : category.id)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       isActive
                         ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -201,7 +197,7 @@ export function ExploreView() {
               id="outfit-sort"
               value={filters.sortBy ?? "popular"}
               onChange={(event) => setSortBy(event.target.value as OutfitSortBy)}
-              className="shrink-0 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+              className="shrink-0 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-base font-medium text-[var(--text-primary)] sm:text-xs"
             >
               <option value="popular">Most Popular</option>
               <option value="newest">Newest</option>
@@ -220,7 +216,7 @@ export function ExploreView() {
                 type="button"
                 onClick={chip.onRemove}
                 aria-label={`Remove filter ${chip.label}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white"
               >
                 {chip.label}
                 <X className="h-3 w-3" aria-hidden="true" />
@@ -229,7 +225,7 @@ export function ExploreView() {
             <button
               type="button"
               onClick={clearAll}
-              className="px-2 py-1 text-xs font-medium text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text-primary)]"
+              className="shrink-0 whitespace-nowrap px-2 py-1 text-xs font-medium text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text-primary)]"
             >
               Clear all
             </button>

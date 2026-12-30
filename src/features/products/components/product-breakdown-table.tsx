@@ -54,7 +54,7 @@ export function ProductBreakdownTable({ products, estimatedTotal }: ProductBreak
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Buy Now: ${product.name} at ${product.brand}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] shadow-[var(--shadow-soft)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] shadow-[var(--shadow-soft)] transition-[background-color,color,box-shadow] hover:bg-[var(--accent)] hover:text-white hover:shadow-[var(--shadow-accent)]"
                 >
                   Buy Now
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />

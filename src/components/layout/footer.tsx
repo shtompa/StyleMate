@@ -4,7 +4,7 @@ import { PageContainer } from "./page-container";
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--bg-obsidian)] text-[var(--text-obsidian)]">
+    <footer className="surface-obsidian bg-[var(--bg-obsidian)] text-[var(--text-obsidian)]">
       <PageContainer className="py-16 md:py-20">
         <div className="flex flex-col justify-between gap-12 border-b border-[var(--border-obsidian)] pb-14 lg:flex-row lg:items-end">
           <div className="max-w-xl space-y-4">
@@ -18,7 +18,7 @@ export function Footer() {
 
           <Link
             href="/style-quiz"
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-[var(--text-obsidian)] px-7 py-3.5 text-sm font-medium text-[var(--bg-obsidian)] transition-colors hover:bg-[var(--accent-obsidian)] hover:text-[var(--bg-obsidian)]"
+            className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--text-obsidian)] px-7 py-3.5 text-sm font-medium text-[var(--bg-obsidian)] transition-colors hover:bg-[var(--accent-obsidian)] hover:text-[var(--bg-obsidian)]"
           >
             Take the Style Quiz
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function Footer() {
                 Profile &amp; Preferences
               </Link>
             </div>
-            <p className="text-xs text-[var(--text-obsidian-muted)]">
+            <p className="text-xs font-medium text-[var(--text-obsidian-muted)]">
               © {new Date().getFullYear()} StyleMate. Editorial Fashion Discovery.
             </p>
           </div>

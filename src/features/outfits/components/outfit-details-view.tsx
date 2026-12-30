@@ -86,7 +86,7 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
       <div className="mb-8 flex items-center justify-between gap-4">
         <Link
           href="/explore"
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to Explore
@@ -95,7 +95,7 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
         <button
           type="button"
           onClick={() => void handleCopyLink()}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--border-strong)]"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--border-strong)]"
         >
           {copied ? (
             <>
@@ -120,12 +120,12 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
               alt={outfit.name}
               width={864}
               height={1152}
-              priority
+              preload
               fetchPriority="high"
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="h-full w-full object-cover object-top"
             />
-            <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-[#161412]/66 px-4 py-2 text-xs text-white backdrop-blur-md">
+            <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-full bg-[var(--overlay-pill)] px-4 py-2 text-xs font-medium text-[var(--text-obsidian)] backdrop-blur-md">
               <span>{outfit.products.length} curated pieces</span>
               <span className="tabular-nums font-medium text-[var(--accent-obsidian)]">
                 ₹{outfit.estimatedPrice.toLocaleString("en-IN")} total
@@ -163,14 +163,14 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
               />
               {paletteSwatches.length > 0 ? (
                 <div className="flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2.5">
-                  <span className="text-xs text-[var(--text-secondary)]">Palette</span>
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">Palette</span>
                   <div className="flex items-center gap-1.5">
                     {paletteSwatches.map((swatch) => (
                       <span
                         key={swatch.id}
                         title={swatch.label}
                         style={{ backgroundColor: swatch.swatch }}
-                        className="h-4 w-4 rounded-full ring-1 ring-black/15"
+                        className="h-4 w-4 rounded-full ring-1 ring-[var(--border-strong)]"
                       />
                     ))}
                   </div>
@@ -182,19 +182,23 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
           {/* Clean Tonal Metadata Strip */}
           <div className="grid grid-cols-1 gap-6 rounded-[20px] bg-[var(--bg-secondary)]/70 p-6 sm:grid-cols-3">
             <div>
-              <span className="block text-xs text-[var(--text-tertiary)]">Occasions</span>
+              <span className="block text-xs font-medium text-[var(--text-tertiary)]">
+                Occasions
+              </span>
               <span className="mt-1 block text-sm font-medium text-[var(--text-primary)]">
                 {occasionLabels.join(" · ")}
               </span>
             </div>
             <div>
-              <span className="block text-xs text-[var(--text-tertiary)]">Seasons</span>
+              <span className="block text-xs font-medium text-[var(--text-tertiary)]">Seasons</span>
               <span className="mt-1 block text-sm font-medium text-[var(--text-primary)]">
                 {seasonLabels.join(" · ")}
               </span>
             </div>
             <div>
-              <span className="block text-xs text-[var(--text-tertiary)]">Estimated Cost</span>
+              <span className="block text-xs font-medium text-[var(--text-tertiary)]">
+                Estimated Cost
+              </span>
               <PriceDisplay
                 amount={outfit.estimatedPrice}
                 className="tabular-nums mt-0.5 block font-serif text-2xl text-[var(--text-primary)]"
@@ -230,7 +234,7 @@ export function OutfitDetailsView({ slug }: OutfitDetailsViewProps) {
               Individual pieces
             </h2>
           </div>
-          <p className="text-xs text-[var(--text-tertiary)]">
+          <p className="text-xs font-medium text-[var(--text-tertiary)]">
             Direct links open brand stores safely
           </p>
         </div>

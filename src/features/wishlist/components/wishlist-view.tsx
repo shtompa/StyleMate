@@ -36,7 +36,7 @@ export function WishlistView() {
         </div>
 
         {savedValue > 0 ? (
-          <div className="w-fit rounded-full bg-[var(--bg-secondary)] px-5 py-2.5 text-xs text-[var(--text-secondary)]">
+          <div className="w-fit rounded-full bg-[var(--bg-secondary)] px-5 py-2.5 text-xs font-medium text-[var(--text-secondary)]">
             Saved value{" "}
             <PriceDisplay
               amount={savedValue}
@@ -54,7 +54,7 @@ export function WishlistView() {
           </p>
           <Link
             href="/login?redirect=/wishlist"
-            className="w-fit shrink-0 rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-xs font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)]"
+            className="w-fit shrink-0 whitespace-nowrap rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-xs font-medium text-[var(--bg-primary)] transition-[background-color,box-shadow] hover:bg-[var(--accent)] hover:shadow-[var(--shadow-accent)]"
           >
             Sign in to sync
           </Link>
@@ -82,7 +82,7 @@ export function WishlistView() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative rounded-full px-5 py-2 text-xs font-medium transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-5 py-2 text-xs font-medium transition-colors ${
                   selected
                     ? "text-[var(--bg-primary)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -136,7 +136,7 @@ export function WishlistView() {
                       type="button"
                       aria-label={`Remove ${outfit.name}`}
                       onClick={() => removeByItem(item)}
-                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/88 text-[var(--text-primary)] shadow-[var(--shadow-soft)] backdrop-blur-md transition-colors hover:bg-[var(--accent)] hover:text-white"
+                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--glass-light)] text-[var(--text-primary)] shadow-[var(--shadow-soft)] backdrop-blur-md transition-[background-color,color,box-shadow] hover:bg-[var(--accent)] hover:text-white hover:shadow-[var(--shadow-accent)]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -205,7 +205,7 @@ export function WishlistView() {
                       href={product.productUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)]"
+                      className="inline-flex flex-1 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-medium text-[var(--bg-primary)] transition-[background-color,box-shadow] hover:bg-[var(--accent)] hover:shadow-[var(--shadow-accent)]"
                     >
                       Buy Now
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AlertCircle } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/shared/field-error";
 import { SafeImage } from "@/components/shared/safe-image";
 import { useAuth } from "@/features/authentication/hooks/use-auth";
 import { signupSchema, type SignupInput } from "@/features/authentication/schemas/auth.schema";
@@ -38,7 +40,7 @@ export function SignupForm() {
 
   return (
     <PageContainer className="py-10 md:py-16">
-      <div className="mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-[28px] bg-[var(--bg-elevated)] shadow-[var(--shadow-float)] lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 overflow-hidden rounded-[28px] bg-[var(--bg-elevated)] shadow-[var(--shadow-float)] lg:grid-cols-12">
         <div className="relative hidden overflow-hidden lg:col-span-6 lg:block">
           <SafeImage
             src="/images/outfits/riviera-linen-atelier.jpg"
@@ -47,10 +49,7 @@ export function SignupForm() {
             height={1152}
             className="h-full w-full object-cover object-top"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#161412]/78 via-[#161412]/15 to-transparent"
-          />
+          <div aria-hidden="true" className="scrim-editorial-bottom absolute inset-0" />
           <div className="absolute inset-x-8 bottom-8 text-white">
             <p className="font-serif text-4xl font-normal leading-tight">
               Build your <span className="italic text-[var(--accent-obsidian)]">signature</span>{" "}
@@ -74,9 +73,13 @@ export function SignupForm() {
           {signupMutation.error ? (
             <p
               role="alert"
-              className="mt-4 rounded-[14px] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent)]"
+              className="mt-4 flex items-start gap-2 rounded-[14px] bg-[var(--accent-soft)] px-4 py-3 text-sm font-medium text-[var(--accent)]"
             >
-              {signupMutation.error.message}
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="font-semibold">Error: </span>
+                {signupMutation.error.message}
+              </span>
             </p>
           ) : null}
 
@@ -93,11 +96,11 @@ export function SignupForm() {
                 type="text"
                 autoComplete="name"
                 {...register("name")}
-                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "signup-name-error" : undefined}
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-base text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] sm:text-sm"
               />
-              {errors.name ? (
-                <p className="mt-1.5 text-xs text-[var(--accent)]">{errors.name.message}</p>
-              ) : null}
+              <FieldError id="signup-name-error" message={errors.name?.message} />
             </div>
 
             <div>
@@ -112,11 +115,11 @@ export function SignupForm() {
                 type="email"
                 autoComplete="email"
                 {...register("email")}
-                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "signup-email-error" : undefined}
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-base text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] sm:text-sm"
               />
-              {errors.email ? (
-                <p className="mt-1.5 text-xs text-[var(--accent)]">{errors.email.message}</p>
-              ) : null}
+              <FieldError id="signup-email-error" message={errors.email?.message} />
             </div>
 
             <div>
@@ -131,11 +134,11 @@ export function SignupForm() {
                 type="password"
                 autoComplete="new-password"
                 {...register("password")}
-                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password ? "signup-password-error" : undefined}
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-base text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] sm:text-sm"
               />
-              {errors.password ? (
-                <p className="mt-1.5 text-xs text-[var(--accent)]">{errors.password.message}</p>
-              ) : null}
+              <FieldError id="signup-password-error" message={errors.password?.message} />
             </div>
 
             <div>
@@ -150,13 +153,11 @@ export function SignupForm() {
                 type="password"
                 autoComplete="new-password"
                 {...register("confirmPassword")}
-                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                aria-invalid={Boolean(errors.confirmPassword)}
+                aria-describedby={errors.confirmPassword ? "signup-confirm-error" : undefined}
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-base text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] sm:text-sm"
               />
-              {errors.confirmPassword ? (
-                <p className="mt-1.5 text-xs text-[var(--accent)]">
-                  {errors.confirmPassword.message}
-                </p>
-              ) : null}
+              <FieldError id="signup-confirm-error" message={errors.confirmPassword?.message} />
             </div>
 
             <Button type="submit" size="lg" disabled={signupMutation.isPending} className="w-full">

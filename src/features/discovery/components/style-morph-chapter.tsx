@@ -80,14 +80,14 @@ export function StyleMorphChapter() {
 
   return (
     <section
-      className="bg-[var(--bg-obsidian)] py-20 text-[var(--text-obsidian)] md:py-24"
+      className="surface-obsidian bg-[var(--bg-obsidian)] py-20 text-[var(--text-obsidian)] md:py-24"
       id="collections"
       aria-labelledby="morph-heading"
     >
       <PageContainer>
         {/* Desktop Pinned Clip-Path Morph */}
-        <div ref={sectionRef} className="relative hidden md:block md:h-[220vh]">
-          <div className="sticky top-24 grid min-h-[72vh] grid-cols-12 items-center gap-12">
+        <div ref={sectionRef} className="relative hidden md:block md:h-[220svh]">
+          <div className="sticky top-24 grid min-h-[72svh] grid-cols-12 items-center gap-12">
             <div className="col-span-5 space-y-7">
               <div>
                 <p className="mb-3 text-xs font-medium tracking-[0.1em] text-[var(--accent-obsidian)] uppercase">
@@ -108,7 +108,7 @@ export function StyleMorphChapter() {
                   return (
                     <div
                       key={world.id}
-                      className={`border-l-2 pl-5 transition-all duration-300 ${
+                      className={`border-l-2 pl-5 transition-colors duration-300 ${
                         isActive
                           ? "border-[var(--accent-obsidian)]"
                           : "border-[var(--border-obsidian)]"
@@ -156,7 +156,7 @@ export function StyleMorphChapter() {
               </div>
             </div>
 
-            <div className="relative col-span-7 mx-auto aspect-[3/4] max-h-[72vh] w-full max-w-[540px] overflow-hidden rounded-[24px] bg-[var(--bg-obsidian-card)] shadow-[var(--shadow-overlay)]">
+            <div className="fade-group relative col-span-7 mx-auto aspect-[3/4] max-h-[72svh] w-full max-w-[540px] overflow-hidden rounded-[24px] bg-[var(--bg-obsidian-card)] shadow-[var(--shadow-obsidian)]">
               {/* Base World 0 */}
               <SafeImage
                 src={MORPH_WORLDS[0].image}
@@ -168,10 +168,7 @@ export function StyleMorphChapter() {
               />
 
               {/* Scroll-wiped World 1 */}
-              <motion.div
-                style={{ clipPath: clipLayer1 }}
-                className="absolute inset-0 will-change-[clip-path]"
-              >
+              <motion.div style={{ clipPath: clipLayer1 }} className="absolute inset-0">
                 <SafeImage
                   src={MORPH_WORLDS[1].image}
                   alt={`${MORPH_WORLDS[1].title} editorial look`}
@@ -183,10 +180,7 @@ export function StyleMorphChapter() {
               </motion.div>
 
               {/* Scroll-wiped World 2 */}
-              <motion.div
-                style={{ clipPath: clipLayer2 }}
-                className="absolute inset-0 will-change-[clip-path]"
-              >
+              <motion.div style={{ clipPath: clipLayer2 }} className="absolute inset-0">
                 <SafeImage
                   src={MORPH_WORLDS[2].image}
                   alt={`${MORPH_WORLDS[2].title} editorial look`}
@@ -197,7 +191,7 @@ export function StyleMorphChapter() {
                 />
               </motion.div>
 
-              <div className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-[#161412]/70 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
+              <div className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-[var(--overlay-pill)] px-4 py-2 text-xs font-medium text-[var(--text-obsidian)] backdrop-blur-md">
                 {activeWorld.title} · {activeIndex + 1} / {MORPH_WORLDS.length}
               </div>
             </div>
@@ -235,7 +229,9 @@ export function StyleMorphChapter() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <h3 className="font-serif text-2xl font-normal">{world.title}</h3>
-                    <p className="text-xs text-[var(--text-obsidian-muted)]">{world.subtitle}</p>
+                    <p className="text-xs font-medium text-[var(--text-obsidian-muted)]">
+                      {world.subtitle}
+                    </p>
                   </div>
                 </div>
               </Link>

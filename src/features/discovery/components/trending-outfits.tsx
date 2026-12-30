@@ -24,7 +24,7 @@ export function TrendingOutfits() {
             </div>
             <Link
               href="/explore"
-              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-5 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
+              className="inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--bg-secondary)] px-5 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
             >
               View all looks
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

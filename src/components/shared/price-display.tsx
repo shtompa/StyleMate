@@ -10,7 +10,7 @@ export function PriceDisplay({ amount, label, className = "" }: PriceDisplayProp
   return (
     <span className={`inline-flex items-baseline gap-1.5 ${className}`}>
       {label ? (
-        <span className="text-xs uppercase tracking-[0.06em] text-[var(--text-secondary)]">
+        <span className="text-xs font-medium uppercase tracking-[0.06em] text-[var(--text-secondary)]">
           {label}
         </span>
       ) : null}

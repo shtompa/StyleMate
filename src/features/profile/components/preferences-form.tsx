@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { AlertCircle, ArrowLeft } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -25,10 +25,12 @@ import type { UserPreferences } from "@/types/domain";
 function PreferencesEditor({
   initialPreferences,
   isSaving,
+  errorMessage,
   onSave,
 }: {
   initialPreferences: UserPreferences;
   isSaving: boolean;
+  errorMessage?: string;
   onSave: (prefs: UserPreferences) => Promise<void>;
 }) {
   const [category, setCategory] = useState<FashionCategory>(initialPreferences.category);
@@ -58,6 +60,19 @@ function PreferencesEditor({
       onSubmit={handleSubmit}
       className="space-y-8 rounded-[24px] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-9"
     >
+      {errorMessage ? (
+        <p
+          role="alert"
+          className="flex items-start gap-2 rounded-[14px] bg-[var(--accent-soft)] px-4 py-3 text-sm font-medium text-[var(--accent)]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            <span className="font-semibold">Error: </span>
+            {errorMessage}
+          </span>
+        </p>
+      ) : null}
+
       <fieldset>
         <legend className="mb-3 text-xs font-medium text-[var(--text-secondary)]">Category</legend>
         <div className="flex flex-wrap gap-2.5">
@@ -65,8 +80,9 @@ function PreferencesEditor({
             <button
               key={item.id}
               type="button"
+              aria-pressed={category === item.id}
               onClick={() => setCategory(item.id)}
-              className={`rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-medium transition-colors ${
                 category === item.id
                   ? "bg-[var(--text-primary)] text-[var(--bg-primary)]"
                   : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
@@ -87,10 +103,11 @@ function PreferencesEditor({
             <button
               key={item.id}
               type="button"
+              aria-pressed={styles.includes(item.id)}
               onClick={() => setStyles((prev) => toggleInList(prev, item.id))}
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-[background-color,color,box-shadow] ${
                 styles.includes(item.id)
-                  ? "bg-[var(--accent)] text-white"
+                  ? "bg-[var(--accent)] text-white shadow-[var(--shadow-accent)]"
                   : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
@@ -109,10 +126,11 @@ function PreferencesEditor({
             <button
               key={item.id}
               type="button"
+              aria-pressed={occasions.includes(item.id)}
               onClick={() => setOccasions((prev) => toggleInList(prev, item.id))}
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-[background-color,color,box-shadow] ${
                 occasions.includes(item.id)
-                  ? "bg-[var(--accent)] text-white"
+                  ? "bg-[var(--accent)] text-white shadow-[var(--shadow-accent)]"
                   : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
@@ -131,8 +149,9 @@ function PreferencesEditor({
             <button
               key={tier.id}
               type="button"
+              aria-pressed={tierId === tier.id}
               onClick={() => setTierId(tier.id)}
-              className={`tabular-nums rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              className={`tabular-nums shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                 tierId === tier.id
                   ? "bg-[var(--text-primary)] text-[var(--bg-primary)]"
                   : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
@@ -153,15 +172,16 @@ function PreferencesEditor({
             <button
               key={color.id}
               type="button"
+              aria-pressed={colors.includes(color.id)}
               onClick={() => setColors((prev) => toggleInList(prev, color.id))}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-[background-color,color,box-shadow] ${
                 colors.includes(color.id)
-                  ? "bg-[var(--accent)] text-white"
+                  ? "bg-[var(--accent)] text-white shadow-[var(--shadow-accent)]"
                   : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"
               }`}
             >
               <span
-                className="h-3.5 w-3.5 rounded-full ring-1 ring-black/15"
+                className="h-3.5 w-3.5 rounded-full ring-1 ring-[var(--border-strong)]"
                 style={{ backgroundColor: color.swatch }}
                 aria-hidden="true"
               />
@@ -187,7 +207,7 @@ export function PreferencesForm() {
         <div className="mb-6">
           <Link
             href="/profile"
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Profile
@@ -211,6 +231,7 @@ export function PreferencesForm() {
           <PreferencesEditor
             initialPreferences={preferencesQuery.data}
             isSaving={updatePreferencesMutation.isPending}
+            errorMessage={updatePreferencesMutation.error?.message}
             onSave={async (prefs) => {
               await updatePreferencesMutation.mutateAsync(prefs);
             }}

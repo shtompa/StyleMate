@@ -18,7 +18,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 2990,
     currency: "INR",
-    image_url: "/images/products/bottomwear.jpg",
+    image_url: "/images/products/bottomwear-v2.jpg",
     product_url: "https://www.uniqlo.com/in/en/",
   },
   p3: {
@@ -58,7 +58,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 2490,
     currency: "INR",
-    image_url: "/images/products/bottomwear.jpg",
+    image_url: "/images/products/bottomwear-v2.jpg",
     product_url: "https://www.zara.com/in/",
   },
   p7: {
@@ -98,7 +98,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 2990,
     currency: "INR",
-    image_url: "/images/products/bottomwear.jpg",
+    image_url: "/images/products/bottomwear-v2.jpg",
     product_url: "https://www.zara.com/in/",
   },
   p11: {
@@ -128,7 +128,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 3490,
     currency: "INR",
-    image_url: "/images/products/bottomwear.jpg",
+    image_url: "/images/products/bottomwear-v2.jpg",
     product_url: "https://shop.mango.com/in",
   },
   p14: {
@@ -148,7 +148,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Bottomwear",
     price: 3590,
     currency: "INR",
-    image_url: "/images/products/bottomwear.jpg",
+    image_url: "/images/products/bottomwear-v2.jpg",
     product_url: "https://www.zara.com/in/",
   },
   p16: {
@@ -158,7 +158,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Ethnic",
     price: 4990,
     currency: "INR",
-    image_url: "/images/products/editorial-1.jpg",
+    image_url: "/images/products/editorial-1-v2.jpg",
     product_url: "https://www.fabindia.com/",
   },
   p17: {
@@ -208,7 +208,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Ethnic",
     price: 5999,
     currency: "INR",
-    image_url: "/images/products/editorial-1.jpg",
+    image_url: "/images/products/editorial-1-v2.jpg",
     product_url: "https://www.manyavar.com/",
   },
   p22: {
@@ -238,7 +238,7 @@ export const MOCK_PRODUCTS: Record<string, OutfitProductDto> = {
     category: "Dresses",
     price: 4990,
     currency: "INR",
-    image_url: "/images/products/editorial-1.jpg",
+    image_url: "/images/products/editorial-1-v2.jpg",
     product_url: "https://shop.mango.com/in",
   },
 };

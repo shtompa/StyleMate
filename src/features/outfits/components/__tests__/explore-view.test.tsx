@@ -37,9 +37,10 @@ describe("ExploreView", () => {
     );
   });
 
-  it("filters results when typing in the search bar", async () => {
+  it("filters results when typing in the search bar without losing focus", async () => {
     renderExplore();
     const searchInput = screen.getByRole("searchbox", { name: /search outfits/i });
+    searchInput.focus();
     fireEvent.change(searchInput, { target: { value: "linen" } });
 
     await waitFor(() => {
@@ -48,5 +49,6 @@ describe("ExploreView", () => {
         expect.anything()
       );
     });
+    expect(searchInput).toHaveFocus();
   });
 });

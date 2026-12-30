@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 
@@ -8,31 +8,55 @@ interface DrawerProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  returnFocusTo?: RefObject<HTMLElement | null>;
   footer?: ReactNode;
   children: ReactNode;
 }
 
-export function Drawer({ open, onClose, title, footer, children }: DrawerProps) {
+export function Drawer({ open, onClose, title, returnFocusTo, footer, children }: DrawerProps) {
   const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
 
+    const currentActive =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previousFocusRef.current =
+      returnFocusTo?.current ??
+      (currentActive && !panelRef.current?.contains(currentActive) ? currentActive : null);
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const frame = requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (panel && !panel.contains(document.activeElement)) {
+        panel.focus();
+      }
+    });
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        onClose();
+        onCloseRef.current();
       }
     }
 
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      cancelAnimationFrame(frame);
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+      const restoreTarget = returnFocusTo?.current ?? previousFocusRef.current;
+      restoreTarget?.focus();
     };
-  }, [open, onClose]);
+  }, [open, returnFocusTo]);
 
   return (
     <AnimatePresence>
@@ -43,7 +67,7 @@ export function Drawer({ open, onClose, title, footer, children }: DrawerProps) 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#161412]/45 backdrop-blur-md md:items-stretch md:justify-end"
+          className="fade-group fixed inset-0 z-50 flex items-end justify-center bg-[var(--overlay-backdrop)] backdrop-blur-md md:items-stretch md:justify-end"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               onClose();
@@ -51,15 +75,17 @@ export function Drawer({ open, onClose, title, footer, children }: DrawerProps) 
           }}
         >
           <motion.div
+            ref={panelRef}
             key="drawer-panel"
             role="dialog"
+            tabIndex={-1}
             aria-modal="true"
             aria-labelledby={titleId}
-            initial={{ opacity: 0.7, y: 48 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0.4, y: 48 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="flex max-h-[86vh] w-full flex-col rounded-t-[28px] bg-[var(--bg-elevated)] shadow-[var(--shadow-overlay)] md:h-full md:max-h-none md:max-w-md md:rounded-none md:rounded-l-[24px]"
+            initial={{ y: 40 }}
+            animate={{ y: 0 }}
+            exit={{ y: 40 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="flex max-h-[86dvh] w-full flex-col rounded-t-[28px] bg-[var(--bg-elevated)] shadow-[var(--shadow-overlay)] md:h-full md:max-h-none md:max-w-md md:rounded-none md:rounded-l-[24px]"
           >
             {/* Mobile bottom-sheet grab handle */}
             <div className="flex justify-center pt-3 md:hidden" aria-hidden="true">

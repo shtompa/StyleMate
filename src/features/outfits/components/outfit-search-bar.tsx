@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { useDebounce } from "@/hooks/use-debounce";
 
@@ -11,13 +11,22 @@ interface OutfitSearchBarProps {
 
 export function OutfitSearchBar({ initialValue = "", onSearch }: OutfitSearchBarProps) {
   const [inputValue, setInputValue] = useState(initialValue);
+  const lastEmittedRef = useRef(initialValue);
   const debounced = useDebounce(inputValue, 200);
 
   useEffect(() => {
-    if (debounced !== initialValue) {
+    if (initialValue !== lastEmittedRef.current) {
+      lastEmittedRef.current = initialValue;
+      setInputValue(initialValue);
+    }
+  }, [initialValue]);
+
+  useEffect(() => {
+    if (debounced !== lastEmittedRef.current) {
+      lastEmittedRef.current = debounced;
       onSearch(debounced);
     }
-  }, [debounced, initialValue, onSearch]);
+  }, [debounced, onSearch]);
 
   return (
     <div className="relative flex-1">
@@ -34,7 +43,7 @@ export function OutfitSearchBar({ initialValue = "", onSearch }: OutfitSearchBar
         value={inputValue}
         onChange={(event) => setInputValue(event.target.value)}
         placeholder="Search outfits, aesthetics, or brands (e.g. linen, Zara)…"
-        className="w-full rounded-full bg-[var(--bg-secondary)] py-2.5 pl-11 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-colors focus:bg-[var(--bg-elevated)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+        className="w-full rounded-full bg-[var(--bg-secondary)] py-2.5 pl-11 pr-10 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-colors focus:bg-[var(--bg-elevated)] sm:text-sm"
       />
       {inputValue ? (
         <button

@@ -12,7 +12,8 @@ interface SafeImageProps {
   height?: number;
   sizes?: string;
   className?: string;
-  priority?: boolean;
+  preload?: boolean;
+  loading?: "eager" | "lazy";
   fetchPriority?: "high" | "low" | "auto";
 }
 
@@ -25,7 +26,8 @@ export function SafeImage({
   height,
   sizes,
   className,
-  priority = false,
+  preload = false,
+  loading,
   fetchPriority,
 }: SafeImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -40,7 +42,8 @@ export function SafeImage({
       height={fill ? undefined : height}
       sizes={sizes}
       className={className}
-      priority={priority}
+      preload={preload}
+      loading={preload ? "eager" : loading}
       fetchPriority={fetchPriority}
       onError={() => {
         if (activeSrc !== fallbackSrc) {

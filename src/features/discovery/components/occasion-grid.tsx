@@ -43,7 +43,7 @@ export function OccasionGrid() {
         </div>
 
         {/* Clean horizontal editorial rail on mobile, spacious 3×2 / 6-col on desktop */}
-        <div className="scroll-view-reveal flex gap-4 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
+        <div className="scroll-view-reveal flex max-w-full gap-4 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
           {OCCASIONS.map((occasion) => (
             <Link
               key={occasion.id}
@@ -65,7 +65,7 @@ export function OccasionGrid() {
                   <p className="text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
                     {occasion.label}
                   </p>
-                  <p className="text-xs text-[var(--text-tertiary)]">
+                  <p className="text-xs font-medium text-[var(--text-tertiary)]">
                     {OCCASION_NOTES[occasion.id]}
                   </p>
                 </div>
