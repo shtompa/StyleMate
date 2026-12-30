@@ -44,7 +44,7 @@ function FilterGroup({ title, options, selectedId, onSelect }: FilterGroupProps)
               type="button"
               aria-pressed={isActive}
               onClick={() => onSelect(opt.id)}
-              className={`rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-[background-color,color,box-shadow] duration-200 ${
                 isActive
                   ? "bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[var(--shadow-soft)]"
                   : "bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--border-strong)]"

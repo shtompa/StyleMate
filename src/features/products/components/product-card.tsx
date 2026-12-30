@@ -22,9 +22,9 @@ export function ProductCard({
     <article
       onMouseEnter={onHover}
       onFocus={onHover}
-      className={`group flex flex-col rounded-[var(--radius-card)] bg-[var(--bg-elevated)] p-3.5 transition-all duration-300 ${
+      className={`group flex flex-col rounded-[var(--radius-card)] bg-[var(--bg-elevated)] p-3.5 transition-[box-shadow,transform] duration-300 ${
         isHighlighted
-          ? "shadow-[var(--shadow-float)] ring-1 ring-[var(--accent)]"
+          ? "shadow-[var(--shadow-accent)] ring-1 ring-[var(--accent)]"
           : "shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-float)]"
       }`}
     >
@@ -39,7 +39,7 @@ export function ProductCard({
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         {wishlistSlot ? (
-          <div className="absolute right-2.5 top-2.5 rounded-full bg-white/88 shadow-[var(--shadow-soft)] backdrop-blur-md">
+          <div className="absolute right-2.5 top-2.5 rounded-full bg-[var(--glass-light)] shadow-[var(--shadow-soft)] backdrop-blur-md">
             {wishlistSlot}
           </div>
         ) : null}
@@ -67,7 +67,7 @@ export function ProductCard({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Buy Now: ${product.name} on ${product.brand}`}
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2.5 text-xs font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)]"
+          className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--text-primary)] px-4 py-2.5 text-xs font-medium text-[var(--bg-primary)] transition-[background-color,box-shadow] hover:bg-[var(--accent)] hover:shadow-[var(--shadow-accent)]"
         >
           Buy Now
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

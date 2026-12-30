@@ -29,7 +29,7 @@ export function OutfitCard({
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-media)] bg-[var(--bg-secondary)]">
+      <div className="fade-group relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-media)] bg-[var(--bg-secondary)]">
         <Link
           href={`/outfits/${outfit.slug}`}
           tabIndex={-1}
@@ -46,7 +46,7 @@ export function OutfitCard({
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />
-          <div className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-between rounded-full bg-[#161412]/72 px-4 py-2 text-xs font-medium text-[#faf9f6] opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-between rounded-full bg-[var(--overlay-pill)] px-4 py-2 text-xs font-medium text-[var(--text-obsidian)] opacity-0 backdrop-blur-md transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100">
             <span className="tabular-nums">{outfit.products.length} pieces</span>
             <span className="text-[var(--accent-obsidian)]">View look →</span>
           </div>
@@ -65,7 +65,7 @@ export function OutfitCard({
             <button
               type="button"
               onClick={() => onQuickView(outfit)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/88 px-3 text-xs font-medium text-[var(--text-primary)] opacity-90 shadow-[var(--shadow-soft)] backdrop-blur-md transition-all duration-200 hover:bg-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 focus-visible:opacity-100"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--glass-light)] px-3 text-xs font-medium text-[var(--text-primary)] opacity-90 shadow-[var(--shadow-soft)] backdrop-blur-md transition-[background-color,opacity] duration-200 hover:bg-[var(--bg-elevated)] sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 focus-visible:opacity-100"
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Quick View</span>
@@ -73,7 +73,7 @@ export function OutfitCard({
             </button>
           ) : null}
           {wishlistSlot ? (
-            <div className="rounded-full bg-white/88 shadow-[var(--shadow-soft)] backdrop-blur-md">
+            <div className="rounded-full bg-[var(--glass-light)] shadow-[var(--shadow-soft)] backdrop-blur-md">
               {wishlistSlot}
             </div>
           ) : null}

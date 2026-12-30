@@ -34,7 +34,7 @@ export function OutfitSearchBar({ initialValue = "", onSearch }: OutfitSearchBar
         value={inputValue}
         onChange={(event) => setInputValue(event.target.value)}
         placeholder="Search outfits, aesthetics, or brands (e.g. linen, Zara)…"
-        className="w-full rounded-full bg-[var(--bg-secondary)] py-2.5 pl-11 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-colors focus:bg-[var(--bg-elevated)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+        className="w-full rounded-full bg-[var(--bg-secondary)] py-2.5 pl-11 pr-10 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-colors focus:bg-[var(--bg-elevated)] sm:text-sm"
       />
       {inputValue ? (
         <button

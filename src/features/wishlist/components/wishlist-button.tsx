@@ -30,9 +30,9 @@ export function WishlistButton({
         type="button"
         aria-pressed={saved}
         onClick={() => toggleItem({ itemId, itemType, outfit, product })}
-        className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200 active:scale-[0.98] ${
+        className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-200 active:scale-[0.98] ${
           saved
-            ? "bg-[var(--accent)] text-white"
+            ? "bg-[var(--accent)] text-white shadow-[var(--shadow-accent)] hover:shadow-[var(--shadow-accent-hover)]"
             : "border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
         }`}
       >
@@ -48,7 +48,7 @@ export function WishlistButton({
       aria-pressed={saved}
       aria-label={saved ? `Remove ${itemLabel} from wishlist` : `Save ${itemLabel} to wishlist`}
       onClick={() => toggleItem({ itemId, itemType, outfit, product })}
-      className={`flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200 active:scale-90 ${
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-[color,transform] duration-200 active:scale-90 ${
         saved ? "text-[var(--accent)]" : "text-[var(--text-primary)] hover:text-[var(--accent)]"
       }`}
     >
