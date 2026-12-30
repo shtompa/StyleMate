@@ -111,7 +111,6 @@ export async function renderStyleMateOgImage() {
             backgroundColor: "#e9e4db",
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={heroUri}
             alt="StyleMate linen summer tailoring editorial"
