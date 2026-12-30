@@ -160,11 +160,7 @@ export function ExploreView() {
               ) : null}
             </Button>
 
-            <OutfitSearchBar
-              key={filters.q ?? ""}
-              initialValue={filters.q ?? ""}
-              onSearch={setSearchQuery}
-            />
+            <OutfitSearchBar initialValue={filters.q ?? ""} onSearch={setSearchQuery} />
           </div>
 
           <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar md:justify-end">

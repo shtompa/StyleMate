@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { useDebounce } from "@/hooks/use-debounce";
 
@@ -11,13 +11,22 @@ interface OutfitSearchBarProps {
 
 export function OutfitSearchBar({ initialValue = "", onSearch }: OutfitSearchBarProps) {
   const [inputValue, setInputValue] = useState(initialValue);
+  const lastEmittedRef = useRef(initialValue);
   const debounced = useDebounce(inputValue, 200);
 
   useEffect(() => {
-    if (debounced !== initialValue) {
+    if (initialValue !== lastEmittedRef.current) {
+      lastEmittedRef.current = initialValue;
+      setInputValue(initialValue);
+    }
+  }, [initialValue]);
+
+  useEffect(() => {
+    if (debounced !== lastEmittedRef.current) {
+      lastEmittedRef.current = debounced;
       onSearch(debounced);
     }
-  }, [debounced, initialValue, onSearch]);
+  }, [debounced, onSearch]);
 
   return (
     <div className="relative flex-1">
