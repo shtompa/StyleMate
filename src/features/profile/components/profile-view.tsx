@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, LogOut, Sliders } from "lucide-react";
+import { AlertCircle, ArrowUpRight, LogOut, Sliders } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -95,6 +95,19 @@ export function ProfileView() {
             Personal Information
           </h2>
 
+          {updateProfileMutation.error ? (
+            <p
+              role="alert"
+              className="flex items-start gap-2 rounded-[14px] bg-[var(--accent-soft)] px-4 py-3 text-sm font-medium text-[var(--accent)]"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="font-semibold">Error: </span>
+                {updateProfileMutation.error.message}
+              </span>
+            </p>
+          ) : null}
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
@@ -109,7 +122,7 @@ export function ProfileView() {
                 value={displayName}
                 onChange={(e) => setNameDraft(e.target.value)}
                 required
-                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-base text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] sm:text-sm"
               />
             </div>
 
@@ -126,7 +139,7 @@ export function ProfileView() {
                 value={displayEmail}
                 onChange={(e) => setEmailDraft(e.target.value)}
                 required
-                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-sm focus:bg-[var(--bg-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                className="w-full rounded-[14px] bg-[var(--bg-secondary)] px-4 py-3 text-base text-[var(--text-primary)] transition-colors focus:bg-[var(--bg-primary)] sm:text-sm"
               />
             </div>
           </div>
@@ -143,7 +156,7 @@ export function ProfileView() {
             </h2>
             <Link
               href="/profile/preferences"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-5 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--bg-secondary)] px-5 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
             >
               <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
               Edit Preferences
@@ -181,14 +194,14 @@ export function ProfileView() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/wishlist"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-6 py-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--bg-secondary)] px-6 py-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
           >
             View Saved Wishlist
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
           <Link
             href="/recommendations"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-secondary)] px-6 py-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--bg-secondary)] px-6 py-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]"
           >
             View Personalised Looks
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

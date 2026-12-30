@@ -13,7 +13,7 @@ export function validateQuizStep(step: number, answers: QuizAnswers): string | n
     case 5:
       return answers.preferredColors.length > 0
         ? null
-        : "Please choose at least one colour preference or 'No preference'.";
+        : "Please choose at least one colour preference or “No preference”.";
     default:
       return null;
   }

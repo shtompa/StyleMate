@@ -42,7 +42,7 @@ export function RecommendationsView() {
       <div className="mb-10 overflow-hidden rounded-[28px] bg-[var(--bg-secondary)] p-7 sm:p-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="space-y-3">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3.5 py-1 text-xs font-medium text-[var(--accent)]">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-[var(--glass-light)] px-3.5 py-1 text-xs font-medium text-[var(--accent)]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Tailored for you
             </p>
@@ -58,7 +58,7 @@ export function RecommendationsView() {
 
           <Link
             href="/style-quiz"
-            className="inline-flex w-fit shrink-0 items-center rounded-full bg-[var(--text-primary)] px-6 py-3 text-xs font-medium text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent)]"
+            className="inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--text-primary)] px-6 py-3 text-xs font-medium text-[var(--bg-primary)] transition-[background-color,box-shadow] hover:bg-[var(--accent)] hover:shadow-[var(--shadow-accent)]"
           >
             {answers.category ? "Retake Style Quiz" : "Take Style Quiz"}
           </Link>
@@ -84,7 +84,7 @@ export function RecommendationsView() {
             {colorSwatches.length > 0 ? (
               <div
                 role="group"
-                className="flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1"
+                className="flex items-center gap-1.5 rounded-full bg-[var(--glass-light)] px-3 py-1"
                 aria-label="Selected colors"
               >
                 {colorSwatches.map((swatch) => (
@@ -92,7 +92,7 @@ export function RecommendationsView() {
                     key={swatch.id}
                     title={swatch.label}
                     style={{ backgroundColor: swatch.swatch }}
-                    className="h-3.5 w-3.5 rounded-full ring-1 ring-black/15"
+                    className="h-3.5 w-3.5 rounded-full ring-1 ring-[var(--border-strong)]"
                   />
                 ))}
               </div>
