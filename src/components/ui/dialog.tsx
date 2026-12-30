@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 
@@ -8,19 +8,28 @@ interface DialogProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  returnFocusTo?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }
 
-export function Dialog({ open, onClose, title, children }: DialogProps) {
+export function Dialog({ open, onClose, title, returnFocusTo, children }: DialogProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
 
-    previousFocusRef.current =
+    const currentActive =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previousFocusRef.current =
+      returnFocusTo?.current ??
+      (currentActive && !panelRef.current?.contains(currentActive) ? currentActive : null);
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -34,7 +43,7 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        onClose();
+        onCloseRef.current();
       }
     }
 
@@ -43,9 +52,10 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
       cancelAnimationFrame(frame);
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
-      previousFocusRef.current?.focus();
+      const restoreTarget = returnFocusTo?.current ?? previousFocusRef.current;
+      restoreTarget?.focus();
     };
-  }, [open, onClose]);
+  }, [open, returnFocusTo]);
 
   return (
     <AnimatePresence>

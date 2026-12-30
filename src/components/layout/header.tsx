@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Heart, Search, User } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
@@ -35,6 +35,7 @@ export function Header({ wishlistCount = 0, isAuthenticated = false }: HeaderPro
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function handleScroll() {
@@ -115,6 +116,7 @@ export function Header({ wishlistCount = 0, isAuthenticated = false }: HeaderPro
 
           <div className="flex items-center gap-2 sm:gap-3">
             <button
+              ref={searchTriggerRef}
               type="button"
               onClick={() => setSearchOpen(true)}
               className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--bg-secondary)]/85 px-3 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]"
@@ -164,7 +166,12 @@ export function Header({ wishlistCount = 0, isAuthenticated = false }: HeaderPro
         />
       </header>
 
-      <Dialog open={searchOpen} onClose={() => setSearchOpen(false)} title="Search the Archive">
+      <Dialog
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        title="Search the Archive"
+        returnFocusTo={searchTriggerRef}
+      >
         <form onSubmit={handleSearchSubmit} className="space-y-5">
           <div className="relative">
             <Search
